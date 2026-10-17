@@ -39,7 +39,7 @@ ax[0].set_title("(a) two-point gap, normalised by the lattice's gain over a rand
 ax[0].set_ylim(5e-10, 4e-2); ax[0].legend(fontsize=8, loc="lower right")
 # (b) relative gap and which lattice is the reference
 for lat, col, mk in (("BCC", A, "s"), ("FCC", O, "^")):
-    m = np.array([w.startswith(lat) or w == "FCC = BCC" for w in which])
+    m = np.array([w.startswith(lat) or a == "pi" for w, a in zip(which, [r["alpha"] for r in S["D3"]])])   # pi: both lattices, exactly
     ax[1].semilogy(al[m], gap_rel[m], mk, color=col, ms=5, label=f"reference {lat}")
 ax[1].semilogy(al, gap_rel, "-", color=INK2, lw=0.8, zorder=0)
 ax[1].axvline(np.pi, color=INK2, lw=0.8, ls="--")

@@ -232,7 +232,7 @@ H1$'$ (v.~2) & same code, numerical, not certified & reproduces the published $d
 H1$''$ (v.~3) & 256-bit IPM, exact cutting planes, arb certificate, $K=40$ & $d=3$, $\alpha=\pi$ gate failed by $3\times10^{-8}$ & Sec.~\ref{sec:h1pp}\\
 H1$'''$ (v.~3) & same at $K=50$ & gate passed; certified lower bounds at $\alpha=2,4,8$ & Sec.~\ref{sec:h1pp}\\
 H1d (v.~4) & discrete-reduction dual, exact rational $\lambda$ & certified upper bounds: two-point bound below $\min(E_{\rm FCC},E_{\rm BCC})$ & Sec.~\ref{sec:h1d}\\
-H1d2/H1d3 (v.~5) & same code, 13 values of $\alpha$ in $[0.5,8]$ & H1d2 gated by a mis-set $d=1$ tolerance; H1d3 ($\varepsilon$-aware gate): nowhere sharp, gap peaks at $\alpha=\pi$ & Sec.~\ref{sec:h1d3}\\\bottomrule
+H1d2/H1d3 (v.~5) & same code, 13 values of $\alpha$ in $[0.5,8]$ & H1d2 gated by a mis-set $d=1$ tolerance; H1d3 ($\varepsilon$-aware gate): nowhere sharp at 13 $\alpha$; certified gap largest at $\alpha=\pi$ & Sec.~\ref{sec:h1d3}\\\bottomrule
 \end{tabular}}
 \end{keybox}
 
@@ -313,10 +313,12 @@ found in review. Nothing here proves or refutes FCC/BCC optimality.
 form of CdCI's Prop.~2.2) lies below $\min(E_{\rm FCC},E_{\rm BCC})$ at $\alpha=2,4,8$ and below the coexistence record at
 $\alpha=\pi$. This is a limitation of a proof method, made rigorous; it says nothing about which configuration is optimal.
 \item Version~5 (H1d3) extends version~4 across $\alpha$: the two-point bound is nowhere sharp for FCC/BCC on a 13-point
-grid in $[0.5,8]$, and its gap, normalised by the lattice's gain over a random lattice, peaks at the self-dual point
-$\alpha=\pi$ ($0.94\%$ certified, $\le1.08\%$ true) and vanishes towards both ends. A first registration of this scan (H1d2) was
-gated by a $d=1$ tolerance that ignored the LP's own $\varepsilon$ buffer; the corrected gate was registered before any $d=3$
-row was evaluated. Still a statement about a proof method, not about the ground state.
+grid in $[0.5,8]$; its certified gap, normalised by the lattice's gain over a random lattice, is largest at the self-dual
+point $\alpha=\pi$ ($0.94\%$ certified, $\le1.09\%$ true; rigorous maximum among the four pinned $\alpha$), falls to $0.04\%$
+at $\alpha=8$ and, in its certified lower bound, to $10^{-9}$ at $\alpha=0.5$. A first registration of this scan (H1d2) was
+gated by a $d=1$ tolerance that ignored the LP's own $\varepsilon$ buffer; the corrected gate changes only the $d=1$ gate, and
+the registration's claim that it preceded any $d=3$ evaluation was found false in review and corrected. Still a statement
+about a proof method, not about the ground state.
 \item Version~5 (F1s): see Sec.~\ref{sec:F1s}.
 \item Nothing here involves the planar lattice theorem of \texttt{openai/math}, which remains AI-generated and unrefereed, nor any
 claim about excitons.
