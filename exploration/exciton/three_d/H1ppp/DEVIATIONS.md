@@ -15,3 +15,7 @@
    certified coefficients.
 3. **Post-hoc re-check (review item B1, 2026-10-17, after all records).** `recertify.py` added; V3 K = 60 is certified only
    with a lift added by the re-check (RESULTS.md). Frozen code and records unchanged.
+4. **rig4.py (2026-10-17, post hoc, not used for any registered result).** The certificate defect (item 3) is fixed in
+   `rig4.py` = `rig3.py` + exact box cover, outward-rounded root clusters, exact-sign gaps, lift ladder; `test_rig4.py`
+   re-certifies all 19 stored H1''/H1''' vectors and agrees with `recertify.py` to 19 digits (`test_rig4_output.txt`); V3 K = 60
+   certifies on its own with delta = 1e-25. Any future certified LP round starts from rig4. rig3 and the records are unchanged.
