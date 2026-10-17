@@ -20,13 +20,13 @@ E600 = {a: R.energy(C6, "g", a) for a in (0.25, 1.0, 2.0, 4.0)}
 
 def hessian_neg(y, N, a, h=1e-4):
     """Count of eigenvalues < -1e-8 of the tangent Hessian on (S^3)^N by central differences (as F1/supp_hessian.py)."""
-    y = F.normalise(y, N)
+    y = F.normalise(y, N).ravel()      # DEVIATIONS.md item 1: F.normalise returns (N, 4); the frozen version omitted .ravel()
     n = y.size
     g0 = F.energy_grad(y, N, a)[1]
     H = np.zeros((n, n))
     for i in range(n):
         e = np.zeros(n); e[i] = h
-        H[:, i] = (F.energy_grad(F.normalise(y + e, N), N, a)[1] - F.energy_grad(F.normalise(y - e, N), N, a)[1]) / (2 * h)
+        H[:, i] = (F.energy_grad(F.normalise(y + e, N).ravel(), N, a)[1] - F.energy_grad(F.normalise(y - e, N).ravel(), N, a)[1]) / (2 * h)
     H = 0.5 * (H + H.T)
     X = y.reshape(N, 4)
     # project onto the tangent space of (S^3)^N (remove radial directions)
