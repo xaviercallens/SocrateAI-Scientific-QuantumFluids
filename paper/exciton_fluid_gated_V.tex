@@ -30,7 +30,7 @@ sliding walls in the Fenris container study.}
 {\Large\textbf{Gated exciton fluids V:}\\[2pt]
 \large three dimensions --- what the T-duality, holography and projection analogies\\ do and do not give, measured}\\[8pt]
 Xavier Callens\\ {\small SocrateAI Research \quad\url{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumFluids}}\\[2pt]
-{\small October 2026 \quad (version 2: adds H1$'$; version 3: adds H1$''$ and H1$'''$, certified bounds; version 4: adds H1d, certified upper bounds)}
+{\small October 2026 \quad (version 2: adds H1$'$; version 3: adds H1$''$ and H1$'''$, certified bounds; version 4: adds H1d, certified upper bounds; version 5: adds H1d3, the certified gap across $\alpha$, and F1s, the F1 stall re-tested)}
 \end{center}
 \vspace{-0.4em}
 
@@ -231,7 +231,8 @@ H1 (round~2) & double-precision LP, HiGHS & failed its $d=1$ sanity gate (tolera
 H1$'$ (v.~2) & same code, numerical, not certified & reproduces the published $d=1,2,3$ values; $d=3$ gaps $0.48/6.7/21.6\%$ & Sec.~\ref{sec:h1p}\\
 H1$''$ (v.~3) & 256-bit IPM, exact cutting planes, arb certificate, $K=40$ & $d=3$, $\alpha=\pi$ gate failed by $3\times10^{-8}$ & Sec.~\ref{sec:h1pp}\\
 H1$'''$ (v.~3) & same at $K=50$ & gate passed; certified lower bounds at $\alpha=2,4,8$ & Sec.~\ref{sec:h1pp}\\
-H1d (v.~4) & discrete-reduction dual, exact rational $\lambda$ & certified upper bounds: two-point bound below $\min(E_{\rm FCC},E_{\rm BCC})$ & Sec.~\ref{sec:h1d}\\\bottomrule
+H1d (v.~4) & discrete-reduction dual, exact rational $\lambda$ & certified upper bounds: two-point bound below $\min(E_{\rm FCC},E_{\rm BCC})$ & Sec.~\ref{sec:h1d}\\
+H1d2/H1d3 (v.~5) & same code, 13 values of $\alpha$ in $[0.5,8]$ & H1d2 gated by a mis-set $d=1$ tolerance; H1d3 ($\varepsilon$-aware gate): nowhere sharp, gap peaks at $\alpha=\pi$ & Sec.~\ref{sec:h1d3}\\\bottomrule
 \end{tabular}}
 \end{keybox}
 
@@ -282,6 +283,12 @@ $d=1$ outcomes from H1, the $\alpha=2$ reference caveat) are applied here and in
 \section{Version 4: H1d, certified upper bounds on the two-point bound}\label{sec:h1d}
 \input{exciton_fluid_gated_V_h1d}
 
+\section{Version 5: H1d3, the certified two-point gap as a function of $\alpha$}\label{sec:h1d3}
+\input{exciton_fluid_gated_V_h1d3}
+
+\section{Version 5: F1s, the F1 stall re-tested with a better-conditioned energy}\label{sec:F1s}
+\input{exciton_fluid_gated_V_f1s}
+
 \section{What this does and does not show}
 \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
 \item The 3D Bravais problem for completely monotone kernels is settled numerically on our grids (FCC or BCC, exact Gaussian
@@ -305,6 +312,12 @@ found in review. Nothing here proves or refutes FCC/BCC optimality.
 \item Version~4 (H1d) closes the direction version~3 left open: certified upper bounds show that the two-point bound (in the
 form of CdCI's Prop.~2.2) lies below $\min(E_{\rm FCC},E_{\rm BCC})$ at $\alpha=2,4,8$ and below the coexistence record at
 $\alpha=\pi$. This is a limitation of a proof method, made rigorous; it says nothing about which configuration is optimal.
+\item Version~5 (H1d3) extends version~4 across $\alpha$: the two-point bound is nowhere sharp for FCC/BCC on a 13-point
+grid in $[0.5,8]$, and its gap, normalised by the lattice's gain over a random lattice, peaks at the self-dual point
+$\alpha=\pi$ ($0.94\%$ certified, $\le1.08\%$ true) and vanishes towards both ends. A first registration of this scan (H1d2) was
+gated by a $d=1$ tolerance that ignored the LP's own $\varepsilon$ buffer; the corrected gate was registered before any $d=3$
+row was evaluated. Still a statement about a proof method, not about the ground state.
+\item Version~5 (F1s): see Sec.~\ref{sec:F1s}.
 \item Nothing here involves the planar lattice theorem of \texttt{openai/math}, which remains AI-generated and unrefereed, nor any
 claim about excitons.
 \end{itemize}
@@ -337,7 +350,10 @@ H1$'$ & \texttt{H1p/} & \texttt{d668109}; A1 \texttt{83a3500}, A2 \texttt{968dd3
 H1$''$ & \texttt{H1pp/} & \texttt{b1d2de5} & \texttt{301c2e3}; fixes \texttt{25eecce}\\
 H1$'''$ & \texttt{H1ppp/} & \texttt{1e50f4b}; evaluator \texttt{162dfc3} & \texttt{c24530e}; review + re-check \texttt{0a4a055}\\
 H1d & \texttt{H1d/} & \texttt{4e596f0}; evaluator \texttt{1ee1714} & \texttt{dd67a12}; review \texttt{c977fa7}\\
-F1s (v.~5) & \texttt{F1s/} & \texttt{d4740dd} & Sec.~\ref{sec:F1s}\\\bottomrule
+H1d2 (v.~5) & \texttt{H1d2/} & \texttt{94a036b}; disclosure \texttt{e1c5b99} & \texttt{521add3} (gated)\\
+H1d3 (v.~5) & \texttt{H1d3/} & \texttt{8711cd1}; disclosure \texttt{48ce9ca} & \texttt{521add3}\\
+F1s (v.~5) & \texttt{F1s/} & \texttt{d4740dd} & Sec.~\ref{sec:F1s}\\
+F1s2 (v.~5) & \texttt{F1s2/} & \texttt{f28e6fd} & Sec.~\ref{sec:F1s}\\\bottomrule
 \end{tabular}
 \end{center}
 

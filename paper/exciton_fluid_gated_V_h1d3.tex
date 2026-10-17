@@ -1,0 +1,71 @@
+% Version 5 section (H1d2/H1d3), included from exciton_fluid_gated_V.tex. Numbers: H1d3/summary.json and RESULTS.md (certified UB_ball upper ends), H1d2/RESULTS.md, H1ppp lower bounds as in H1d/RESULTS.md.
+\emph{Added in version~5 (\texttt{exploration/exciton/three\_d/H1d2/}, pre-registration and frozen code \texttt{94a036b},
+disclosure \texttt{e1c5b99}, results \texttt{521add3}; \texttt{H1d3/}, pre-registration \texttt{8711cd1}, results
+\texttt{521add3}).} Version~4 certified the two-point gap at four values of $\alpha$. The natural next question is whether the
+two-point bound is sharp for FCC/BCC \emph{anywhere}, and how its gap depends on $\alpha$ across the BCC regime
+($\alpha<\pi$), the self-dual point and the FCC regime. The literature gate (CdCI~\cite{CdCI16} \S1, \S9--10; alphaXiv
+searches) found the expectation bound and the large-$\alpha$ asymptotics, but nothing on the $\alpha$-dependence of the LP
+bound at fixed low dimension.
+
+\begin{center}
+\includegraphics[width=0.98\textwidth]{figs_companion5/fig_h1d3.pdf}\\[2pt]
+{\footnotesize Version~5 (H1d3). (a) Certified lower bound on the two-point gap $E_{\min}-\mathrm{LP}(\alpha)$,
+normalised by the lattice's gain over a random unit-density lattice, $E_{\rm Siegel}-E_{\min}$ with
+$E_{\rm Siegel}=(\pi/\alpha)^{3/2}$~\cite[\S1]{CdCI16}; at $\alpha=2,\pi,4,8$ the orange intervals are the true normalised gap,
+bracketed by the version-3 lower bounds. (b) The same certified gap relative to $\min(E_{\rm FCC},E_{\rm BCC})$, marked by
+which lattice is the reference (at $\alpha=\pi$ both, exactly).}
+\end{center}
+
+\textbf{Runs.} Same frozen code as version~4 (\texttt{H1d/dual.py}, \texttt{4e596f0}), with $\alpha$ passed as an exact
+rational, at $\alpha\in\{0.5,0.7,1,1.2,1.5,2.5,3.5,5,6\}$ on the version-4 grids (five per $\alpha$, plus $(8,48)$ at
+$\alpha=5,6$); $\alpha=\pi,2,4,8$ are version~4's records. Validation in $d=1$ at $\alpha=0.5$ and $8$. Of 53 registered
+grids 52 certified; one ($\alpha=0.7$, $(6,36)$) ended with the solver status ``unknown'' seen twice in version~4 and was not
+rerun.
+
+\textbf{A gate that could not pass, and its re-registration.} The float LP enforces $\mu\ge\varepsilon=10^{-8}$ on every
+residue, so $\mathrm{UB}\ge\Gamma(0)+\varepsilon\sum_{x\ne0}\Gamma(x)$ even where the LP bound is sharp. In $d=1$ at $\alpha=8$
+this term is $4.04\times10^{-6}$ of $E_{\mathbb Z}$ ($E_{\mathbb Z}=6.7\times10^{-4}$ is tiny while the grid sum is $O(0.3)$),
+four times H1d2's registered tolerance $10^{-6}$. We noticed this from the $d=1$ records before running the evaluator
+(the $d=3$ records were partly written, none evaluated), disclosed it (\texttt{H1d2/DEVIATIONS.md}), and registered the
+re-read H1d3 with the $\varepsilon$-aware gate $\mathrm{UB}\le E_{\mathbb Z}(1+10^{-6})+2\varepsilon\sum_{x\ne0}\Gamma(x)$
+before any $d=3$ row was evaluated. H1d2 was then evaluated as registered: its $\alpha=8$ gate fails by $4.0\times10^{-6}$,
+equal to the a-priori cost to three digits, and all its $d=3$ rows are gated (CLAIM-131, a design error of ours, not a
+property of the bound). H1d3's gate passes at both $\alpha$ (excess $1.4\times10^{-13}$ at $\alpha=0.5$; $5.9\times10^{-5}$
+against an $\varepsilon$ term of $1.2\times10^{-4}$ at $\alpha=8$, i.e.\ the LP is tight there up to the buffer).
+
+\begin{center}\small
+\begin{tabular}{lllllll}\toprule
+$\alpha$ & ref. & $E_{\min}$ & certified UB$^*$ & best grid & $1-\mathrm{UB}^*/E_{\min}$ & $\frac{E_{\min}-\mathrm{UB}^*}{E_{\rm Siegel}-E_{\min}}$\\\midrule
+$0.5$ & BCC & $14.749609948712$ & $14.749609947442$ & $(6,48)$ & $8.6\times10^{-11}$ & $1.3\times10^{-9}$\\
+$0.7$ & BCC & $8.5077520968645$ & $8.5077513471094$ & $(6,48)$ & $8.8\times10^{-8}$ & $7.5\times10^{-7}$\\
+$1$ & BCC & $4.5685937563109$ & $4.5685304212668$ & $(6,48)$ & $1.39\times10^{-5}$ & $6.3\times10^{-5}$\\
+$1.2$ & BCC & $3.2375768009962$ & $3.2372676389858$ & $(6,48)$ & $9.55\times10^{-5}$ & $3.1\times10^{-4}$\\
+$1.5$ & BCC & $2.0401454068624$ & $2.0388413277164$ & $(6,48)$ & $6.39\times10^{-4}$ & $1.32\times10^{-3}$\\
+$2$ & BCC & $1.0158628160347$ & $1.0116485640658$ & $(6,48)$ & $4.15\times10^{-3}$ & $4.42\times10^{-3}$\\
+$2.5$ & BCC & $0.52600723329488$ & $0.51937637423385$ & $(6,48)$ & $1.26\times10^{-2}$ & $7.51\times10^{-3}$\\
+$\pi$ & both & $0.23153626618415$ & $0.22428666410756$ & $(6,48)$ & $3.13\times10^{-2}$ & $\mathbf{9.43\times10^{-3}}$\\
+$3.5$ & FCC & $0.14683283733248$ & $0.14071487048947$ & $(6,48)$ & $4.17\times10^{-2}$ & $8.70\times10^{-3}$\\
+$4$ & FCC & $0.077967671030703$ & $0.073429356907592$ & $(8,48)$ & $5.82\times10^{-2}$ & $7.34\times10^{-3}$\\
+$5$ & FCC & $0.022064754622143$ & $0.020047115624465$ & $(8,48)$ & $9.14\times10^{-2}$ & $4.24\times10^{-3}$\\
+$6$ & FCC & $0.0062550973016534$ & $0.0054789555816130$ & $(8,48)$ & $1.24\times10^{-1}$ & $2.08\times10^{-3}$\\
+$8$ & FCC & $0.00050324130155928$ & $0.00041090208022700$ & $(8,48)$ & $1.83\times10^{-1}$ & $3.76\times10^{-4}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Reading.} At all 13 values of $\alpha$ the certified upper bound lies below $\min(E_{\rm FCC},E_{\rm BCC})$
+(registered margin $10^{-12}$ relative; the smallest certified margin, $8.6\times10^{-11}$ at $\alpha=0.5$, is thirty times
+the radius of the certified ball there). So, rigorously, the two-point bound in the form of~\cite[Prop.~2.2]{CdCI16} is
+\emph{nowhere sharp for FCC/BCC on this grid in $[0.5,8]$}, in both lattice regimes and at the crossover. Each certified
+gap is a lower bound on the true two-point gap; normalised by the lattice's gain over a random lattice, the profile is
+unimodal on the grid: it rises steeply from $1.3\times10^{-9}$ at $\alpha=0.5$, peaks at $\alpha=\pi$ with $0.94\%$ (the
+two-point bound then still captures more than $99\%$ of the lattice's gain), and falls to $0.04\%$ at $\alpha=8$. The
+maximum sits at the self-dual point, where $E_{\rm FCC}=E_{\rm BCC}$ exactly and the putative ground state is a
+coexistence~\cite{CKS09}; the grid $(2.5,\pi,3.5)$ does not locate it more finely. Where version~3's lower bounds exist the
+true normalised gap is bracketed, $[0.44,0.51]\%$ at $\alpha=2$, $[0.94,1.08]\%$ at $\pi$, $[0.73,0.84]\%$ at $4$,
+$[0.038,0.044]\%$ at $8$, so the certified profile is within $15\%$ of the truth at those four points and the peak at $\pi$
+among them is genuine (its interval lies above the others). At $\alpha\le0.7$ the upper bound is converged in the grid
+($10^{-11}$ at $\alpha=0.5$) and the certified gap is limited by the $\varepsilon$ buffer, not the grid; nothing beyond
+``strictly positive'' is claimed there. The prediction (gate passes with excess $\approx\varepsilon\sum\Gamma$ at $\alpha=8$;
+all 13 below $E_{\min}$; largest normalised gap in $[2,4]$) held in full. Not shown: where $\mathrm{LP}(\alpha)$ lies in
+$[B,\mathrm{UB}^*]$ off $\pi,2,4,8$; anything about $\alpha>8$ (at $\alpha=12$ our grids gave an upper bound above the
+lattice in development) or $\alpha<0.5$; three-point or semidefinite bounds; the true minimal energy.
