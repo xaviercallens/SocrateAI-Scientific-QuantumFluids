@@ -40,7 +40,10 @@ found 74 negative eigenvalues of its Hessian on $(S^3)^{120}$, and our own check
 $h=10^{-4}$ and $10^{-5}$) finds 83, the lowest $-1.8\times10^{-6}$, with tangent gradient $1.2\times10^{-5}$; a fresh L-BFGS
 restart from it stops after 17 iterations, having lowered $E\approx4445$ by $7\times10^{-11}$. The remaining descent is near the
 floating-point resolution of $E$, so the registered ``convergence at $a_0$'' is not reachable in double precision with this
-energy, and L-BFGS stops on its relative-reduction test at a stall point. The excess then grows smoothly along the ladder
+energy, and L-BFGS stops on its relative-reduction test at a stall point. [Version~5: this explanation is withdrawn. F1s
+(Sec.~\ref{sec:F1s}) removed the floor (mean-subtracted energy, \texttt{ftol}$=0$, long double) and the optimiser descended 25
+times further, to $10^{-12}$ above $E_{600}$, in all 150 starts without reaching the 600-cell; the stall is a degeneracy of the
+$a=0.25$ landscape, not a floating-point effect.] The excess then grows smoothly along the ladder
 ($2\times10^{-8}$ at $a=1$, $7\times10^{-6}$ at $a=2$, $10^{-3}$ at $a=4$), of the same order as C's trapped plain runs
 ($2$--$3\times10^{-8}$, $7\times10^{-6}$, $10^{-3}$). By contrast, the trapped plain endpoint at $a=4$ (seed 0) is a strict local
 minimum: no negative eigenvalue and exactly six zero modes, the rotations of $S^3$. So the soft kernel does not select the
