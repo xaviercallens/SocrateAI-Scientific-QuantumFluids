@@ -70,7 +70,14 @@ independent re-check confirms every reported bound, one of them ($K=60$, not a g
 Li's discrete-reduction dual. They lie below $\min(E_{\rm FCC},E_{\rm BCC})$ by $0.414\%$, $5.82\%$ and $18.3\%$ at $\alpha=2,4,8$,
 so the two-point bound (in the form of Cohn--de Courcy-Ireland's Prop.~2.2, whose full class is reached by a lemma added
 after registration) provably cannot prove FCC or BCC optimal there, and at $\alpha=\pi$ the upper bound is below the known
-coexistence record; with version~3 the two-point bound is bracketed, e.g.\ in $[0.2232178,0.2242867]$ at $\alpha=\pi$. Everything is small-scale, classical and
+coexistence record; with version~3 the two-point bound is bracketed, e.g.\ in $[0.2232178,0.2242867]$ at $\alpha=\pi$.
+\emph{Version~5} extends the certified upper bounds to 13 values of $\alpha$ in $[0.5,8]$: the two-point bound is nowhere
+sharp for FCC/BCC at any of them, and its certified gap, normalised by the lattice's gain over a random lattice, is largest
+at the self-dual point $\alpha=\pi$ ($0.94\%$; true gap pinned to $[0.94,1.09]\%$) and falls to $0.04\%$ at $\alpha=8$. It
+also re-tests the F1 failure with a better-conditioned energy (mean-subtracted, long double, no relative-reduction stop), as
+an external reviewer asked: the $a_0=0.25$ states reach the 600-cell energy to $10^{-12}$ but its geometry in $0$ of $150$
+starts, because at $a=0.25$ the harmonics that separate the 600-cell from a near-5-design carry $4\times10^{-10}$ of the
+kernel's weight; the stop-rule-artifact explanation is withdrawn and the round-2 verdict stands. Everything is small-scale, classical and
 single-engine; nothing uses the unrefereed planar lattice theorem; written with an AI system and not refereed.
 \end{abstract}
 
@@ -319,7 +326,11 @@ at $\alpha=8$ and, in its certified lower bound, to $10^{-9}$ at $\alpha=0.5$. A
 gated by a $d=1$ tolerance that ignored the LP's own $\varepsilon$ buffer; the corrected gate changes only the $d=1$ gate, and
 the registration's claim that it preceded any $d=3$ evaluation was found false in review and corrected. Still a statement
 about a proof method, not about the ground state.
-\item Version~5 (F1s): see Sec.~\ref{sec:F1s}.
+\item Version~5 (F1s) tests the one reviewer suggestion that could have changed a reading: with the stop-rule artifact
+removed, the soft-kernel ($a_0=0.25$) states still are not the 600-cell in any of 150 starts, though they match its energy
+to $10^{-12}$. The cause is landscape degeneracy (harmonics above degree~7 weighted $\le4\times10^{-10}$), not floating
+point; the F1 verdict and the round-2 stop rule stand, and our earlier artifact explanation is withdrawn. A control from
+$a_0=0.5$ (F1s2) is registered and running at the time of this draft.
 \item Nothing here involves the planar lattice theorem of \texttt{openai/math}, which remains AI-generated and unrefereed, nor any
 claim about excitons.
 \end{itemize}

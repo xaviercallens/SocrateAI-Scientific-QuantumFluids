@@ -1,0 +1,67 @@
+{
+ "targets": {
+  "1.0": {
+   "a": 1.0,
+   "n": 50,
+   "F1s_a_basin": 0,
+   "a0_strict": 0,
+   "F1s_b_end": 0,
+   "F1_homotopy_hits": 0,
+   "a0_msgs": {
+    "CONVERGENCE: RELATIVE REDUCTION OF F <= ": 50
+   },
+   "median_nfev_a0": 49508.0,
+   "gate_a": false,
+   "gate_b": false,
+   "hessian_a0_start0": {
+    "neg_eigs": 27,
+    "min_eig": -3.852489107464735e-08,
+    "gmax": 1.743659172603884e-08
+   }
+  },
+  "2.0": {
+   "a": 2.0,
+   "n": 50,
+   "F1s_a_basin": 0,
+   "a0_strict": 0,
+   "F1s_b_end": 0,
+   "F1_homotopy_hits": 0,
+   "a0_msgs": {
+    "CONVERGENCE: RELATIVE REDUCTION OF F <= ": 50
+   },
+   "median_nfev_a0": 49735.0,
+   "gate_a": false,
+   "gate_b": false,
+   "hessian_a0_start0": {
+    "neg_eigs": 40,
+    "min_eig": -1.3373868285904887e-07,
+    "gmax": 9.257513511329307e-08
+   }
+  },
+  "4.0": {
+   "a": 4.0,
+   "n": 50,
+   "F1s_a_basin": 0,
+   "a0_strict": 0,
+   "F1s_b_end": 8,
+   "F1_homotopy_hits": 6,
+   "a0_msgs": {
+    "CONVERGENCE: RELATIVE REDUCTION OF F <= ": 50
+   },
+   "median_nfev_a0": 50420.5,
+   "gate_a": false,
+   "gate_b": false,
+   "hessian_a0_start0": {
+    "neg_eigs": 26,
+    "min_eig": -4.110479628098054e-08,
+    "gmax": 2.5773253753413883e-08
+   }
+  }
+ },
+ "F1s_a_total": [
+  0,
+  150
+ ],
+ "gate_F1s_a": false,
+ "gate_F1s_b": false
+}

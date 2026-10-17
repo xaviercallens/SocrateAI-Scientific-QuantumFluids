@@ -1,0 +1,9 @@
+| target a | starts | F1s-a: a0 in 600-cell basin (E 1e-8, chord >= 0.61) | a0 under F1's strict criterion (chord 1e-6) | F1s-b: ladder end = 600-cell (F1a criterion) | F1 homotopy hits (same starts) | a0 stop message counts | median nfev a0 |
+|---|---|---|---|---|---|---|---|
+| 1 | 50 | 0 | 0 | 0 | 0 | {'CONVERGENCE: RELATIVE REDUCTION OF F <= ': 50} | 49508 |
+| 2 | 50 | 0 | 0 | 0 | 0 | {'CONVERGENCE: RELATIVE REDUCTION OF F <= ': 50} | 49735 |
+| 4 | 50 | 0 | 0 | 8 | 6 | {'CONVERGENCE: RELATIVE REDUCTION OF F <= ': 50} | 50420 |
+F1s-a: 0/150 (gate >= 135/150: False);  F1s-b: False
+a=1.0 start 0 a0 Hessian: {'neg_eigs': 27, 'min_eig': -3.852489107464735e-08, 'gmax': 1.743659172603884e-08}
+a=2.0 start 0 a0 Hessian: {'neg_eigs': 40, 'min_eig': -1.3373868285904887e-07, 'gmax': 9.257513511329307e-08}
+a=4.0 start 0 a0 Hessian: {'neg_eigs': 26, 'min_eig': -4.110479628098054e-08, 'gmax': 2.5773253753413883e-08}
