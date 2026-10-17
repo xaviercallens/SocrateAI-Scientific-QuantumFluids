@@ -76,8 +76,10 @@ sharp for FCC/BCC at any of them, and its certified gap, normalised by the latti
 at the self-dual point $\alpha=\pi$ ($0.94\%$; true gap pinned to $[0.94,1.09]\%$) and falls to $0.04\%$ at $\alpha=8$. It
 also re-tests the F1 failure with a better-conditioned energy (mean-subtracted, long double, no relative-reduction stop), as
 an external reviewer asked: the $a_0=0.25$ states reach the 600-cell energy to $10^{-12}$ but its geometry in $0$ of $150$
-starts, because at $a=0.25$ the harmonics that separate the 600-cell from a near-5-design carry $4\times10^{-10}$ of the
-kernel's weight; the stop-rule-artifact explanation is withdrawn and the round-2 verdict stands. Everything is small-scale, classical and
+starts, stopping on the new, 256-times-lower floating-point floor in a landscape that is degenerate above degree~7; the
+floor explanation of the stall height is confirmed, the expectation that a lower floor reaches the 600-cell is withdrawn,
+the reviewer's question (is a converged soft-kernel state the 600-cell?) stays open, and the round-2 verdict stands as
+the record. Everything is small-scale, classical and
 single-engine; nothing uses the unrefereed planar lattice theorem; written with an AI system and not refereed.
 \end{abstract}
 
@@ -326,11 +328,13 @@ at $\alpha=8$ and, in its certified lower bound, to $10^{-9}$ at $\alpha=0.5$. A
 gated by a $d=1$ tolerance that ignored the LP's own $\varepsilon$ buffer; the corrected gate changes only the $d=1$ gate, and
 the registration's claim that it preceded any $d=3$ evaluation was found false in review and corrected. Still a statement
 about a proof method, not about the ground state.
-\item Version~5 (F1s) tests the one reviewer suggestion that could have changed a reading: with the stop-rule artifact
-removed, the soft-kernel ($a_0=0.25$) states still are not the 600-cell in any of 150 starts, though they match its energy
-to $10^{-12}$. The cause is landscape degeneracy (harmonics above degree~7 weighted $\le4\times10^{-10}$), not floating
-point; the F1 verdict and the round-2 stop rule stand, and our earlier artifact explanation is withdrawn. A control from
-$a_0=0.5$ (F1s2) is registered and running at the time of this draft.
+\item Version~5 (F1s) tests the one reviewer suggestion that could have changed a reading: with the floor of the energy
+lowered 256 times and the relative-energy stop set to one ulp, the soft-kernel ($a_0=0.25$) states still are not the
+600-cell in any of 150 starts, though they match its energy to $10^{-12}$; none converged (\texttt{gtol} never reached) and
+a floor-free continuation keeps descending without reaching it. The stall is a floating-point floor in a landscape degenerate
+above degree~7; the two are not separable in what was run. The F1 verdict and the round-2 stop rule stand as the record; the
+reviewer's question is open, not refuted. A control from $a_0=0.5$ (F1s2) is registered and running at the time of this
+draft.
 \item Nothing here involves the planar lattice theorem of \texttt{openai/math}, which remains AI-generated and unrefereed, nor any
 claim about excitons.
 \end{itemize}

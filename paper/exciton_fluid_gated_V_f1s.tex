@@ -1,41 +1,59 @@
-% Version 5 section (F1s, F1s2), included from exciton_fluid_gated_V.tex. Numbers: F1s/RESULTS.md, summary.json, moments_output.txt; F1s2/RESULTS.md (pending).
+% Version 5 section (F1s, F1s2), included from exciton_fluid_gated_V.tex. Numbers: F1s/RESULTS.md (rewritten after review), summary.json, moments_output.txt, docs/designs/EXCITON_FLUID_VERIFIER_NOTES_F1s_results.md; F1s2/RESULTS.md (pending).
 \emph{Added in version~5 (\texttt{exploration/exciton/three\_d/F1s/}, pre-registration and frozen code \texttt{d4740dd},
-analyser fixes before any result was read \texttt{bd21574}, \texttt{3a79638}; \texttt{F1s2/}, \texttt{f28e6fd}).}
-The external review of version~3 (recommendation~2) and our own supplementary check (Sec.~\ref{sec:F1}) suggested that the
-F1 failure rested on a numerical artifact: L-BFGS-B stops on its relative-reduction test at the double-precision floor of
-$E\approx4445$, at a saddle, with the tangent gradient $10^5$ times above \texttt{gtol}. Whether a properly converged
-$a_0=0.25$ state is the 600-cell had never been tested. If it were, the registered stop rule of round~2, which declared
-our structure searches unreliable, would rest on that artifact.
+analyser fixes before its output was read \texttt{bd21574}, \texttt{3a79638}; \texttt{F1s2/}, \texttt{f28e6fd}).}
+The external review of version~3 (recommendation~2) and our own supplementary check (Sec.~\ref{sec:F1}) located the F1
+failure at the first rung: L-BFGS-B stops on its relative-reduction test at the double-precision floor of $E\approx4445$, at
+a saddle, with the tangent gradient $10^5$ times above \texttt{gtol}. The reviewer's hypothesis was that an accurately
+converged $a_0=0.25$ state would be the 600-cell, in which case the registered stop rule of round~2, which declared our
+structure searches unreliable, would rest on a numerical artifact.
 
 \textbf{Design.} Same 150 starts (C's seed formula), same $N=120$, same ladder $a_k=0.25\cdot2^{k/4}$ to $a=1,2,4$, same
 optimiser and \texttt{gtol}; changed numerics only: the energy is mean-subtracted, $E_{\rm sub}=\sum_{i<j}(e^{-ad_{ij}^2}-c_a)$
 with $c_a=e^{-2a}I_1(2a)/a$ the mean of the kernel over independent uniform pairs on $S^3$ (a constant per $a$: same
-gradient, same minimisers; $E_{\rm sub}\approx-22.5$ instead of $4445$), accumulated in 80-bit long double; the
-relative-reduction test is disabled (\texttt{ftol}$=0$); the $a_0$ stage may take $10^5$ iterations; an abnormal line-search
-exit is followed by a memory reset. Gate F1s-a: $\ge135$ of 150 $a_0$ states within $10^{-8}$ (relative) of $E_{600}(0.25)$
-\emph{and} with minimum chord $\ge0.61$ (600-cell: $0.618$; F1's stall state: $0.237$). Gate F1s-b: F1a's criterion at the
-ladder end, $\ge45/50$ at each target. Prediction: both pass.
+gradient, same minimisers; $E_{\rm sub}\approx-22.5$ instead of $4445$, so the floor is 256 times lower), accumulated in 80-bit
+long double; \texttt{ftol}$=0$, which sets the relative-reduction threshold to one ulp of $E_{\rm sub}$ (it does not disable
+the test, as the registration implied); the $a_0$ stage may take $10^5$ iterations. Gate F1s-a: $\ge135$ of 150 $a_0$ states
+within $10^{-8}$ (relative) of $E_{600}(0.25)$ \emph{and} with minimum chord $\ge0.61$ (600-cell: $0.618$; F1's stall state:
+$0.237$). Gate F1s-b: F1a's criterion at the ladder end, $\ge45/50$ at each target. Prediction: both pass.
 
-\textbf{Result: F1s-a fails, $0/150$; F1s-b fails, $0/0/8$ of 50 at $a=1,2,4$ (F1: $0/0/6$).} The prediction failed; the
-registered reading is that F1 stands in full and the artifact hypothesis is refuted. The better-conditioned energy did
-what it was meant to: every $a_0$ state is within $0.8$--$1.8\times10^{-12}$ (relative) of $E_{600}(0.25)$, 25 times closer
-than F1's stall, after a median of $47\,000$ iterations, every run ending because $E_{\rm sub}$ no longer changed in double.
-But none is the 600-cell: minimum chord $0.33$--$0.43$. The states are not minima either (26--40 negative tangent-Hessian
-eigenvalues of size $10^{-8}$--$10^{-7}$, gradient $10^{-8}$): the optimiser is stalled on a nearly flat region.
+\textbf{Result: F1s-a fails, $0/150$; F1s-b fails, $0/0/8$ of 50 at $a=1,2,4$ (F1: $0/0/6$; $7$--$10$ rungs per ladder hit
+the registered $8\,000$-iteration cap, as in F1).} The prediction failed. Every $a_0$ state is within $0.8$--$1.8\times10^{-12}$
+(relative) of $E_{600}(0.25)$, 25 times closer than F1's stall, after a median of $47\,000$ iterations, every run ending on
+the floor of $E_{\rm sub}$; \texttt{gtol} was reached in $0$ of $150$ (gradient $10^{-8}$--$10^{-7}$, $100$--$1000$ times
+\texttt{gtol}). None is the 600-cell (minimum chord $0.33$--$0.43$), and none is a minimum (at least $22/40/23$ negative
+tangent-Hessian eigenvalues at two step sizes, lowest $-4\times10^{-8}$ to $-1.3\times10^{-7}$).
 
-\textbf{Why (post-hoc diagnostic, not registered).} On $S^3$, $e^{-ad^2}=e^{-2a}\frac{2}{z}\sum_k(k+1)I_{k+1}(z)U_k(\cos\theta)$
+\textbf{What the stall is.} Our first reading of these numbers --- ``landscape degeneracy, not floating point; the artifact
+explanation withdrawn; the hypothesis refuted'' --- was rejected by the results review with a direct experiment, which we
+report because it is the actual finding. With the floor removed and nothing else changed (objective shifted by the 600-cell's
+energy in long double, so the double floor drops to $\sim10^{-18}$; same gradient, same minimisers), the same optimiser from a
+recorded $a_0$ state keeps descending: the excess falls from $6.1\times10^{-9}$ to $5.8\times10^{-10}$ ($1.3\times10^{-13}$
+relative) in $300\,000$ iterations at $\sim5\times10^{-14}$ per iteration, the minimum chord rises from $0.41$ to $0.47$, the
+state becomes a 7-design (Gegenbauer moments $M_8$, $M_9$ down by factors 50 and 12), and it is still a saddle, still not the
+600-cell. So the floor explanation of versions~1--4 is \emph{confirmed} for the stall height (floor $\div256\Rightarrow$ stall
+$\div25$); what is withdrawn is the expectation that lowering the floor reaches the 600-cell. Floor and degeneracy are the
+same stall seen from two sides. The reviewer's hypothesis concerns a converged state and was not tested: the remedy proposed
+is insufficient in double precision, and the question is open (a floor-free objective run to \texttt{gtol}, or a second-order
+or extended-precision method, would be needed).
+
+\textbf{Mechanism (post-hoc, not registered).} On $S^3$, $e^{-ad^2}=e^{-2a}\frac{2}{z}\sum_k(k+1)I_{k+1}(z)U_k(\cos\theta)$
 with $z=2a$, so the energy is $\sum_kc_kM_k$ over the Gegenbauer moments $M_k\ge0$ of the configuration, which vanish for
-$1\le k\le t$ exactly when it is a spherical $t$-design. The 600-cell is an 11-design (reproduced to $5\times10^{-16}$). At
-$a=0.25$ the weights fall as $c_k/c_0=0.25,\,0.031,\,2.6\times10^{-3},\,1.6\times10^{-4},\,8\times10^{-6},\,3\times10^{-7},\,
-1.2\times10^{-8},\,3.7\times10^{-10},\,10^{-11},\ldots$ Every $a_0$ state examined is a 5-design to $10^{-14}$ with
-$M_6\approx10^{-9}$, $M_7\approx10^{-6}$, $M_8\approx5\times10^{-4}$, and its energy excess over the 600-cell
-($5$--$7\times10^{-9}$ absolute) comes from $k=8,9$. The soft kernel therefore does not make the landscape easy; it makes it
-\emph{degenerate}: the 600-cell is preferred over a near-5-design only through harmonics weighted $\le4\times10^{-10}$, i.e.\
-at $10^{-12}$ of the energy, where double-precision gradient descent stalls. The homotopy's premise fails at its first
-rung, whatever the stop rule. The explanation given in versions~1--4 (a stop-rule artifact) is withdrawn; the F1 verdict
-and the round-2 stop rule stand as written. Not shown: that no method reaches the 600-cell from $a=0.25$ (second-order or
-extended-precision optimisation was not tried).
+$1\le k\le t$ exactly when it is a spherical $t$-design. The 600-cell is an 11-design (and its harmonics of degrees 13--19
+also vanish, as~\cite{CK07} state). At $a=0.25$ the weights fall as $c_k/c_0=0.25,\,0.031,\,2.6\times10^{-3},\,1.6\times10^{-4},\,
+8\times10^{-6},\,3\times10^{-7},\,1.2\times10^{-8},\,3.7\times10^{-10},\,10^{-11},\ldots$ Every $a_0$ state examined is a
+5-design to $10^{-11}$ with $M_8\approx5\times10^{-4}$, $M_9\approx0.1$, and its energy excess comes from $k=9$ and $8$. The
+flatness is a curvature statement: soft tangent-Hessian eigenvalues from $-1.3\times10^{-7}$ to $+4\times10^{-6}$ against a
+stiff $+27.9$. Cohn and Kumar~\cite[p.~107]{CK07} state the clean form: for low-degree polynomial kernels spherical designs
+minimise the energy and ``exist in positive-dimensional families once the number of points is large enough''; the Gaussian at
+$a=0.25$ is, to $10^{-12}$ of its energy scale, a polynomial of degree $\le9$ in the inner product, and inherits that
+degeneracy to that precision. The homotopy's premise (a soft kernel is an easy landscape) fails at its first rung.
 
-\textbf{Control F1s2 (registered \texttt{f28e6fd} before any F1s result was read).} The same numerics from $a_0=0.5$, where
-C's plain optimiser found the 600-cell in $50/50$ starts and the weights above degree~7 are $10^{-6}$ rather than
-$4\times10^{-10}$; gates $\ge45/50$ at $a_0$ and at each ladder end. [Results pending at the time of this draft.]
+\textbf{Reading.} The F1 verdict and the round-2 stop rule stand as the registered record. What F1s adds is that the
+$a_0=0.25$ stage is ill-posed in double precision; it says nothing new about $a=1,2,4$, about $\mathbb R^3$, or about the
+plain searches of B, T1 and T2, whose reliability is measured in C. The per-start log lines (energy and chord) were read
+during the run, from its first 12 records, and the control below and the moment diagnostic were designed on them; the
+analyser's counts were not seen before its two fixes (\texttt{F1s/DEVIATIONS.md}).
+
+\textbf{Control F1s2 (registered \texttt{f28e6fd} on those 12 log lines).} The same numerics from $a_0=0.5$, where C's plain
+optimiser found the 600-cell in $50/50$ starts and the weights above degree~7 are $10^{-6}$ rather than $4\times10^{-10}$;
+gates $\ge45/50$ at $a_0$ and at each ladder end. [Results pending at the time of this draft.]
