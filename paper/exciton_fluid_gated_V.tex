@@ -178,7 +178,7 @@ L-shape $+0.23\pm0.23$, others $\approx0$); the wall moves by at most $0.05$; th
 the start) the square has the same sign and a 15 times smaller magnitude. \emph{Caveat:} \texttt{L3\_PREREG.md} was untracked when
 the runs were made; its registration time rests on the author's attestation, not on git.
 
-\subsection{L1: the Kaluza--Klein tower as an evaluator}
+\subsection{L1: the Kaluza--Klein tower as an evaluator}\label{sec:L1}
 The gated kernel of paper~I is $U(r)=\frac{4}{\ell}\sum_{m\ge1}(\varphi_m(z_e)-\varphi_m(z_h))^2K_0(m\pi r/\ell)$, a mode sum with
 exponentially decaying terms, or an image sum with algebraic tails. On four parameter sets and $10^4$ random $r\in[0.3d,6\ell]$ the
 adaptive mode sum (binned in $r$) costs $0.028$--$0.036$\,s against $0.148$--$0.191$\,s for the image sum with an Euler--Maclaurin
@@ -219,6 +219,21 @@ the linear-programming bound. What we can compute is the size of the two-point L
 
 \section{Round 2}\label{sec:round2}
 \input{exciton_fluid_gated_V_round2}
+
+\begin{keybox}
+\textbf{Reader's guide to the linear-programming sections (added in version~5, at a reviewer's request).} The two-point
+(Cohn--Kumar) bound was attacked five times; the sections keep the chronological record, so a reader who wants only the
+result should go to Sec.~\ref{sec:h1pp} (certified lower bounds, the working method) and Sec.~\ref{sec:h1d} (certified upper
+bounds).\\[3pt]
+{\small\begin{tabular}{@{}llll@{}}\toprule
+step & what was run & what it showed & where\\\midrule
+H1 (round~2) & double-precision LP, HiGHS & failed its $d=1$ sanity gate (tolerance fixed in code) & Sec.~\ref{sec:round2}\\
+H1$'$ (v.~2) & same code, numerical, not certified & reproduces the published $d=1,2,3$ values; $d=3$ gaps $0.48/6.7/21.6\%$ & Sec.~\ref{sec:h1p}\\
+H1$''$ (v.~3) & 256-bit IPM, exact cutting planes, arb certificate, $K=40$ & $d=3$, $\alpha=\pi$ gate failed by $3\times10^{-8}$ & Sec.~\ref{sec:h1pp}\\
+H1$'''$ (v.~3) & same at $K=50$ & gate passed; certified lower bounds at $\alpha=2,4,8$ & Sec.~\ref{sec:h1pp}\\
+H1d (v.~4) & discrete-reduction dual, exact rational $\lambda$ & certified upper bounds: two-point bound below $\min(E_{\rm FCC},E_{\rm BCC})$ & Sec.~\ref{sec:h1d}\\\bottomrule
+\end{tabular}}
+\end{keybox}
 
 \section{Version 2: H1$'$, two-point LP values reproduced numerically}\label{sec:h1p}
 \emph{Added in version~2 (\texttt{exploration/exciton/three\_d/H1p/}, pre-registration \texttt{d668109}, amendments A1
@@ -302,6 +317,29 @@ an uncounted seed. L1: mpmath reference at 10 of 160 points; first run discarded
 with the results. All raw records, analysis scripts and the reviews (round~1, round~2, F1, in version~2 H1$'$, in version~3 H1$'''$ with its re-check script, in version~4 H1d before and after the runs) are in the repository (the H1$''$ review's corrections were applied in commit \texttt{25eecce}, but the review text itself was not saved); the independent review of round~1
 (\texttt{docs/designs/EXCITON\_FLUID\_VERIFIER\_NOTES\_review\_3d.md}) recomputed every headline number from the records and asked for
 the wording changes applied here (D ``not met at matched cost'', B1 ``strictest reading'', C $a=1$ resolved by rerun).
+Lesson applied since version~2 (an external reviewer of version~3 made the same point): H1 was registered before the literature
+was read, and its $\alpha=\pi$ question was already answered in~\cite{CdCI16}; every registration since H1$'$ has started
+with a literature gate recorded in its \texttt{DESIGN.md} or \texttt{PREREG.md}. An external peer review of version~3 and our
+response are in \texttt{docs/designs/EXTERNAL\_PEER\_REVIEW\_paperV\_v3\_2026-10-17.md}.
+
+\section*{Data and code availability}
+Repository \url{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumFluids}, directory
+\texttt{exploration/exciton/three\_d/} unless stated; each row's directory holds the pre-registration, frozen code, raw
+records, logs and \texttt{RESULTS.md}. Reviews are in \texttt{docs/designs/EXCITON\_FLUID\_VERIFIER\_NOTES\_*.md}.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+experiment & directory & registration (commit) & results / review (commit)\\\midrule
+Round~1 A, B, C, D & \texttt{AB/ C/ D/} (\texttt{PREREG.md}) & \texttt{357ee6d} & review \texttt{..\_review\_3d.md}\\
+L3 & \texttt{exploration/exciton/rust/fenris-gated/L3\_PREREG.md} & untracked at run time & Sec.~\ref{sec:L3}\\
+L1 & \texttt{exploration/exciton/kk/} & \texttt{PREREG.md} & Sec.~\ref{sec:L1}\\
+Round~2 F1, T2, T1, H1 & \texttt{F1/ T12/ H1/} (\texttt{PREREG\_round2.md}) & \texttt{51a85b1} & reviews \texttt{..\_round2.md}, \texttt{..\_round2\_F1.md}\\
+H1$'$ & \texttt{H1p/} & \texttt{d668109}; A1 \texttt{83a3500}, A2 \texttt{968dd32}; code \texttt{91b1a97} & \texttt{350bc74}; review \texttt{6f5a1cb}\\
+H1$''$ & \texttt{H1pp/} & \texttt{b1d2de5} & \texttt{301c2e3}; fixes \texttt{25eecce}\\
+H1$'''$ & \texttt{H1ppp/} & \texttt{1e50f4b}; evaluator \texttt{162dfc3} & \texttt{c24530e}; review + re-check \texttt{0a4a055}\\
+H1d & \texttt{H1d/} & \texttt{4e596f0}; evaluator \texttt{1ee1714} & \texttt{dd67a12}; review \texttt{c977fa7}\\
+F1s (v.~5) & \texttt{F1s/} & \texttt{d4740dd} & Sec.~\ref{sec:F1s}\\\bottomrule
+\end{tabular}
+\end{center}
 
 \begin{thebibliography}{99}\small
 \bibitem{CallensI} X. Callens, \emph{Gated exciton fluids}, Zenodo, \url{https://doi.org/10.5281/zenodo.23294615} (2026).
