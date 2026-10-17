@@ -100,7 +100,9 @@ second-order or extended-precision method, or the shifted objective above run to
   (not run; a candidate for a further registration).
 - The control F1s2 (`../F1s2/`, registered f28e6fd before any analyser output existed, on the basis of the per-start log
   lines read at ~12:00 — DEVIATIONS.md item 3) runs the same numerics from a0 = 0.5, where C's plain optimiser reached the
-  600-cell in 50/50 starts and the weights above degree 7 are 1e-6 rather than 4e-10.
+  600-cell's energy in 50/50 starts (C1 is energy-only; the structure was never measured — DEVIATIONS.md item 5) and the
+  weights above degree 7 are 1e-6 rather than 4e-10. Outcome (2026-10-17, `../F1s2/RESULTS.md`): a0 0/50, ends 0/0/7 —
+  the a = 0.5 states are 6-designs 4e-11 above E_600 and not the 600-cell either.
 
 Not claimed: anything about N ≠ 120 or other kernels; that no method reaches the 600-cell from a = 0.25; that the
 landscape's degeneracy rather than the floor "caused" the stall (they are not separable in what was run); the F1s2 outcome.
