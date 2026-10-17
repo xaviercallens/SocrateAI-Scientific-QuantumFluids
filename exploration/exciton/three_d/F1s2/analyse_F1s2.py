@@ -12,4 +12,5 @@ out = {"n": len(recs), "a0_hits": sum(hit(r["a0"]["E"], r["a0"]["min_chord"], 0.
 for a in ("1.0", "2.0", "4.0"):
     out[f"end_hits_a{a}"] = sum(hit(r["ladders"][a][-1]["E"], r["ladders"][a][-1]["min_chord"], float(a)) for r in recs)
 out["gate_pass"] = all(out[f"end_hits_a{a}"] >= 45 for a in ("1.0", "2.0", "4.0")) if len(recs) == 50 else None
-json.dump(out, open(os.path.join(HERE, "summary.json"), "w"), indent=1); print(json.dumps(out))
+conv = lambda o: int(o) if isinstance(o, np.integer) else bool(o)
+json.dump(out, open(os.path.join(HERE, "summary.json"), "w"), indent=1, default=conv); print(json.dumps(out, default=conv))
