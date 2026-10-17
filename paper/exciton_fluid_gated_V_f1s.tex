@@ -33,8 +33,12 @@ state becomes a 7-design (Gegenbauer moments $M_8$, $M_9$ down by factors 50 and
 600-cell. So the floor explanation of versions~1--4 is \emph{confirmed} for the stall height (floor $\div256\Rightarrow$ stall
 $\div25$); what is withdrawn is the expectation that lowering the floor reaches the 600-cell. Floor and degeneracy are the
 same stall seen from two sides. The reviewer's hypothesis concerns a converged state and was not tested: the remedy proposed
-is insufficient in double precision, and the question is open (a floor-free objective run to \texttt{gtol}, or a second-order
-or extended-precision method, would be needed).
+is insufficient in double precision, and the question is open. A development probe (not registered;
+\texttt{F1s3/dev/NOTES.md}) with an analytic Riemannian Hessian and trust-region Newton, from the same stall state and from a
+fresh start, reaches $3$--$5\times10^{-10}$ above $E_{600}$ in $2000$ iterations (20 times below F1s) at chord $0.45$--$0.46$,
+still a saddle; from the 600-cell perturbed at random it returns only for perturbations of rms $\le0.03$ per coordinate. So
+three double-precision local methods stall in the same flat valley, and answering the question would need extended
+precision.
 
 \textbf{Mechanism (post-hoc, not registered).} On $S^3$, $e^{-ad^2}=e^{-2a}\frac{2}{z}\sum_k(k+1)I_{k+1}(z)U_k(\cos\theta)$
 with $z=2a$, so the energy is $\sum_kc_kM_k$ over the Gegenbauer moments $M_k\ge0$ of the configuration, which vanish for
