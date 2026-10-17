@@ -71,7 +71,8 @@ def main():
     tot = sum(v["F1s_a_basin"] for v in out["targets"].values()); n = sum(v["n"] for v in out["targets"].values())
     out["F1s_a_total"] = [tot, n]; out["gate_F1s_a"] = (tot >= 135) if n == 150 else None
     out["gate_F1s_b"] = all(v["gate_b"] for v in out["targets"].values()) if n == 150 else None
-    json.dump(out, open(os.path.join(HERE, "summary.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(HERE, "summary.json"), "w"), indent=1,
+              default=lambda o: int(o) if isinstance(o, np.integer) else bool(o))   # DEVIATIONS.md item 2: numpy scalars
     print("\n".join(lines))
     print(f"F1s-a: {tot}/{n} (gate >= 135/150: {out['gate_F1s_a']});  F1s-b: {out['gate_F1s_b']}")
     for a, v in out["targets"].items():

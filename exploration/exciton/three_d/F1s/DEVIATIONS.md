@@ -8,3 +8,8 @@
    gate counters were computed in memory but before anything was printed or written (`summary.json` was not created), so
    no number was seen before the fix. The Hessian is a reported diagnostic, not a gate; gates F1s-a/F1s-b use neither
    `hessian_neg` nor `F.normalise`.
+2. **Second crash on the rerun (bd21574, 2026-10-17 ~19:05), same handling.** `json.dump` raised `TypeError: Object of
+   type int64 is not JSON serializable` (the hit counts are numpy integers, the gate flags numpy booleans). The crash is at
+   the write of `summary.json`, before the table is printed; the partially written (empty) `summary.json` was deleted; no
+   number was seen. Fix: a `default=` converter on `json.dump` casting numpy integers to `int` and other numpy scalars to
+   `bool`. Nothing else changed. Both fixes are committed before the analysis is run to completion.
