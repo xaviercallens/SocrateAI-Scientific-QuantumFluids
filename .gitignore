@@ -126,3 +126,7 @@ data/external/godfrin_papers/**/*.eps
 exploration/cmb/pdt_exact_table.npz
 exploration/exciton/three_d/H1ppp/records/ckpt/
 exploration/exciton/three_d/H1d/logs_launch.out
+exploration/exciton/three_d/H1d2/logs/
+exploration/exciton/three_d/H1d2/launch.out
+exploration/exciton/three_d/F1s/launch.out
+exploration/exciton/three_d/F1s2/launch.out

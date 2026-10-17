@@ -10,3 +10,7 @@
    computable cost of the ε buffer), not in the bound (every UB remains a valid upper bound; in d = 3 the ε cost is
    ≤ 2e-5 relative, far below the gaps). A corrected gate, UB ≤ E_Z(1 + 1e-6) + 2ε·Σ_{x≠0}Γ(x), will be registered as H1d3
    on the same records, with this history disclosed.
+
+2. **Run completeness (after the run).** 52 of 53 registered grids produced a certified record; D3 α = 0.7 grid (6, 36)
+   raised HiGHS "model_status Unknown" (`logs/D3_a0.7.log`), as two H1d grids did. Not rerun with other solver settings
+   (unregistered); α = 0.7 keeps four certified grids.
