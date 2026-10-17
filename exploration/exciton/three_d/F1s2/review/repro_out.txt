@@ -1,0 +1,100 @@
+own 600-cell min chord 0.6180339887498948 cell600 min chord 0.618033988749894 2sin(pi/10) 0.6180339887498948
+inner-product spectra identical: True
+E_600(0.5) own-ld 2933.909981037176  run_C 2933.909981037176  F1 2933.909981037176  rel diff 1.5e-16
+E_600(1.0) own-ld 1489.938884776862  run_C 1489.938884776862  F1 1489.938884776862  rel diff 0.0e+00
+E_600(2.0) own-ld 583.504518813887  run_C 583.504518813887  F1 583.504518813887  rel diff 0.0e+00
+E_600(4.0) own-ld 181.711400837132  run_C 181.711400837132  F1 181.711400837132  rel diff 3.1e-16
+records: 50 starts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+F1 a=4 seeds == F1s2 seeds: True
+F1 a=4 hits [9, 10, 17, 20, 46, 49]
+
+=== a0 stage ===
+stored a0.E vs recomputed max rel diff 1.5e-16; chord max abs diff 0.0e+00
+a0 hits (E and chord): 0  recomputed: 0   energy-only: 50
+rel excess (ld from coords): min 3.19e-11 median 4.12e-11 max 5.15e-11
+rel excess (stored double E): min 3.19e-11 median 4.12e-11 max 5.15e-11
+abs excess: min 9.36e-08 median 1.21e-07 max 1.51e-07
+min chord: min 0.451 median 0.480 max 0.493
+gmax: min 3.6e-08 median 1.8e-07 max 7.8e-07; gtol reached 0
+nfev: min 71796 median 104296.0 max 104490;  nit: min 68883 median 100000.0 max 100000
+a0 messages: Counter({'STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT': 41, 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH': 9})
+a0 runs per start: Counter({1: 50})
+on cap: 41; not on cap: 9  nit range of non-cap 68883-99578; nfev range non-cap 71796-103795
+non-cap starts: [(2, 87505, 91357), (5, 78431, 81882), (20, 95478, 99663), (24, 78473, 81876), (32, 81877, 85438), (33, 99578, 103795), (40, 98045, 102212), (45, 94309, 98380), (48, 68883, 71796)]
+nit of cap starts: [100000]
+runs detail for a start on cap: [{'nit': 100000, 'nfev': 104356, 'msg': 'STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT', 'E_sub': -35.05075003571134}]
+E_sub stored (start 0): -35.05075003571134
+
+=== ladders ===
+a=1.0: rungs/ladder 4 ladder a-values [0.5946, 0.7071, 0.8409, 1.0]
+   hits 0 []; energy-only hits 0; rungs on cap 199/200; abnormal-last-msg rungs 0
+   misses rel excess min 1.63e-08 max 2.46e-08; miss chord min 0.470 max 0.517
+   rung messages: Counter({'STOP: TOTAL NO. OF ITERATIONS REACHED LI': 199, 'CONVERGENCE: RELATIVE REDUCTION OF F <= ': 1})
+a=2.0: rungs/ladder 8 ladder a-values [0.5946, 0.7071, 0.8409, 1.0, 1.1892, 1.4142, 1.6818, 2.0]
+   hits 0 []; energy-only hits 0; rungs on cap 254/400; abnormal-last-msg rungs 0
+   misses rel excess min 6.18e-06 max 8.48e-06; miss chord min 0.495 max 0.526
+   rung messages: Counter({'STOP: TOTAL NO. OF ITERATIONS REACHED LI': 254, 'CONVERGENCE: RELATIVE REDUCTION OF F <= ': 146})
+a=4.0: rungs/ladder 12 ladder a-values [0.5946, 0.7071, 0.8409, 1.0, 1.1892, 1.4142, 1.6818, 2.0, 2.3784, 2.8284, 3.3636, 4.0]
+   hits 7 [7, 13, 29, 33, 35, 40, 41]; energy-only hits 7; rungs on cap 254/600; abnormal-last-msg rungs 0
+   misses rel excess min 8.90e-04 max 1.12e-03; miss chord min 0.501 max 0.530
+   hits rel excess [ 3.12822523e-16  0.00000000e+00 -1.56411261e-16  3.12822523e-16
+  0.00000000e+00 -3.12822523e-16 -3.12822523e-16]; hit chords [0.61803387 0.61803391 0.61803393 0.6180339  0.61803392 0.61803393
+ 0.61803395]
+   rung messages: Counter({'CONVERGENCE: RELATIVE REDUCTION OF F <= ': 346, 'STOP: TOTAL NO. OF ITERATIONS REACHED LI': 254})
+
+rung-on-cap counts per rung index (a=4):
+  rung 1 a=0.595: cap 50/50, nfev median 8326
+  rung 2 a=0.707: cap 50/50, nfev median 8313
+  rung 3 a=0.841: cap 50/50, nfev median 8277
+  rung 4 a=1.000: cap 49/50, nfev median 8233
+  rung 5 a=1.189: cap 39/50, nfev median 8230
+  rung 6 a=1.414: cap 14/50, nfev median 4912
+  rung 7 a=1.682: cap 2/50, nfev median 2958
+  rung 8 a=2.000: cap 0/50, nfev median 1616
+  rung 9 a=2.378: cap 0/50, nfev median 1176
+  rung 10 a=2.828: cap 0/50, nfev median 733
+  rung 11 a=3.364: cap 0/50, nfev median 568
+  rung 12 a=4.000: cap 0/50, nfev median 490
+
+rung-on-cap counts per rung index (a=1):
+  rung 1 a=0.595: cap 50/50
+  rung 2 a=0.707: cap 50/50
+  rung 3 a=0.841: cap 50/50
+  rung 4 a=1.000: cap 49/50
+
+rung-on-cap counts per rung index (a=2):
+  rung 1 a=0.595: cap 50/50
+  rung 2 a=0.707: cap 50/50
+  rung 3 a=0.841: cap 50/50
+  rung 4 a=1.000: cap 49/50
+  rung 5 a=1.189: cap 39/50
+  rung 6 a=1.414: cap 14/50
+  rung 7 a=1.682: cap 2/50
+  rung 8 a=2.000: cap 0/50
+
+a=4 hits: chord and rel excess along the ladder
+  s=7: 0.59:0.478/nan 0.71:0.476/nan 0.84:0.487/nan 1.00:0.499/3.0e-05 1.19:0.507/nan 1.41:0.506/nan 1.68:0.512/nan 2.00:0.514/4.3e-03 2.38:0.520/nan 2.83:0.516/nan 3.36:0.618/nan 4.00:0.618/5.7e-14
+     first rung with chord>0.6: rung 11 (a=3.364); chord at a=2.83: 0.516, at 3.36: 0.618, at 4: 0.6180
+  s=13: 0.59:0.480/nan 0.71:0.482/nan 0.84:0.495/nan 1.00:0.496/2.8e-05 1.19:0.516/nan 1.41:0.525/nan 1.68:0.524/nan 2.00:0.523/4.3e-03 2.38:0.521/nan 2.83:0.520/nan 3.36:0.519/nan 4.00:0.618/0.0e+00
+     first rung with chord>0.6: rung 12 (a=4.000); chord at a=2.83: 0.520, at 3.36: 0.519, at 4: 0.6180
+  s=29: 0.59:0.487/nan 0.71:0.476/nan 0.84:0.478/nan 1.00:0.497/3.2e-05 1.19:0.502/nan 1.41:0.511/nan 1.68:0.510/nan 2.00:0.517/4.2e-03 2.38:0.516/nan 2.83:0.516/nan 3.36:0.517/nan 4.00:0.618/-2.8e-14
+     first rung with chord>0.6: rung 12 (a=4.000); chord at a=2.83: 0.516, at 3.36: 0.517, at 4: 0.6180
+  s=33: 0.59:0.484/nan 0.71:0.482/nan 0.84:0.484/nan 1.00:0.497/2.9e-05 1.19:0.498/nan 1.41:0.505/nan 1.68:0.509/nan 2.00:0.510/4.2e-03 2.38:0.513/nan 2.83:0.518/nan 3.36:0.618/nan 4.00:0.618/5.7e-14
+     first rung with chord>0.6: rung 11 (a=3.364); chord at a=2.83: 0.518, at 3.36: 0.618, at 4: 0.6180
+  s=35: 0.59:0.465/nan 0.71:0.476/nan 0.84:0.495/nan 1.00:0.499/3.1e-05 1.19:0.504/nan 1.41:0.515/nan 1.68:0.516/nan 2.00:0.518/4.7e-03 2.38:0.516/nan 2.83:0.518/nan 3.36:0.517/nan 4.00:0.618/0.0e+00
+     first rung with chord>0.6: rung 12 (a=4.000); chord at a=2.83: 0.518, at 3.36: 0.517, at 4: 0.6180
+  s=40: 0.59:0.484/nan 0.71:0.483/nan 0.84:0.473/nan 1.00:0.506/2.9e-05 1.19:0.493/nan 1.41:0.497/nan 1.68:0.514/nan 2.00:0.519/4.5e-03 2.38:0.526/nan 2.83:0.525/nan 3.36:0.527/nan 4.00:0.618/-5.7e-14
+     first rung with chord>0.6: rung 12 (a=4.000); chord at a=2.83: 0.525, at 3.36: 0.527, at 4: 0.6180
+  s=41: 0.59:0.485/nan 0.71:0.487/nan 0.84:0.492/nan 1.00:0.502/2.6e-05 1.19:0.517/nan 1.41:0.518/nan 1.68:0.519/nan 2.00:0.519/4.3e-03 2.38:0.518/nan 2.83:0.516/nan 3.36:0.525/nan 4.00:0.618/-5.7e-14
+     first rung with chord>0.6: rung 12 (a=4.000); chord at a=2.83: 0.516, at 3.36: 0.525, at 4: 0.6180
+
+first 4 rungs of a=1 and a=4 ladders bitwise identical: True
+first 8 rungs of a=2 and a=4 ladders bitwise identical: True
+t_s: min 1090 median 1362 max 1615 sum 19 h
+
+=== C gauss0.5 N=120 ===
+n 50; rel excess min 2.29e-10 median 2.97e-10 max 3.78e-10; energy hits 50
+msgs: Counter({'STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT': 50}) nit: Counter({8000: 50})
+gmax min 1.8e-06 median 3.8e-06 max 1.1e-05
+C gauss4 hits: [12, 15, 21, 32, 34, 42]
+F1s2/C ratio of median excess: 7.2272889017752435

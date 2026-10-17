@@ -1,0 +1,2 @@
+start s=0: E-E600 +1.210e-07 chord 0.4692
+F1s objective: nit 5000 nfev 5239 msg STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT; E-E600 +1.198e-07 chord 0.4681 gmax 4.4e-07 (236s)

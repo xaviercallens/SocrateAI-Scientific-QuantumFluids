@@ -1,0 +1,37 @@
+start s=0: E-E600 +1.210e-07 chord 0.4692
+it    0 E-E600 +1.210e-07 |g| 1.81e-06 wmin -1.40e-07 delta 2.50e-02 rho -392.33 chord 0.4692
+it    1 E-E600 +1.210e-07 |g| 1.81e-06 wmin -1.40e-07 delta 6.25e-03 rho -2.39 chord 0.4692
+it    2 E-E600 +1.206e-07 |g| 1.81e-06 wmin -1.40e-07 delta 1.25e-02 rho +0.98 chord 0.4692
+it    3 E-E600 +1.204e-07 |g| 1.39e-05 wmin -1.52e-06 delta 1.25e-02 rho +0.61 chord 0.4690
+it    4 E-E600 +1.204e-07 |g| 6.36e-05 wmin -7.91e-06 delta 3.13e-03 rho -1.89 chord 0.4690
+it   10 E-E600 +1.199e-07 |g| 2.16e-05 wmin -1.93e-06 delta 3.13e-03 rho -1.01 chord 0.4685
+it   20 E-E600 +1.192e-07 |g| 2.80e-05 wmin -2.43e-06 delta 6.25e-03 rho +1.04 chord 0.4674
+it   30 E-E600 +1.186e-07 |g| 4.21e-06 wmin -2.16e-07 delta 1.25e-02 rho +0.78 chord 0.4662
+it   40 E-E600 +1.180e-07 |g| 3.21e-05 wmin -2.79e-06 delta 3.13e-03 rho -2.96 chord 0.4653
+it   50 E-E600 +1.175e-07 |g| 3.18e-05 wmin -2.74e-06 delta 6.25e-03 rho +0.99 chord 0.4642
+it   60 E-E600 +1.169e-07 |g| 4.26e-06 wmin -2.65e-07 delta 6.25e-03 rho +0.75 chord 0.4631
+it   70 E-E600 +1.162e-07 |g| 3.85e-05 wmin -4.31e-06 delta 1.56e-03 rho +0.25 chord 0.4618
+it   80 E-E600 +1.157e-07 |g| 2.18e-05 wmin -1.74e-06 delta 3.13e-03 rho -3.09 chord 0.4611
+it   90 E-E600 +1.153e-07 |g| 2.53e-05 wmin -2.91e-06 delta 1.56e-03 rho +0.07 chord 0.4603
+it  100 E-E600 +1.149e-07 |g| 2.11e-05 wmin -1.70e-06 delta 3.13e-03 rho -4.96 chord 0.4598
+it  110 E-E600 +1.146e-07 |g| 1.43e-05 wmin -1.23e-06 delta 3.13e-03 rho -6.90 chord 0.4594
+it  120 E-E600 +1.143e-07 |g| 1.24e-05 wmin -1.12e-06 delta 3.13e-03 rho -8.72 chord 0.4593
+it  130 E-E600 +1.141e-07 |g| 1.22e-05 wmin -1.09e-06 delta 3.13e-03 rho -9.04 chord 0.4595
+it  140 E-E600 +1.139e-07 |g| 1.18e-05 wmin -1.10e-06 delta 3.13e-03 rho -9.64 chord 0.4601
+it  150 E-E600 +1.137e-07 |g| 1.80e-05 wmin -1.58e-06 delta 3.13e-03 rho -7.67 chord 0.4613
+it  160 E-E600 +1.135e-07 |g| 1.41e-05 wmin -1.12e-06 delta 3.13e-03 rho -6.34 chord 0.4629
+it  170 E-E600 +1.132e-07 |g| 3.40e-05 wmin -3.25e-06 delta 3.13e-03 rho +0.95 chord 0.4648
+it  180 E-E600 +1.129e-07 |g| 1.47e-05 wmin -1.26e-06 delta 6.25e-03 rho +1.00 chord 0.4668
+it  190 E-E600 +1.126e-07 |g| 3.94e-06 wmin -2.94e-07 delta 1.25e-02 rho +0.80 chord 0.4693
+it  200 E-E600 +1.123e-07 |g| 1.82e-05 wmin -1.61e-06 delta 3.13e-03 rho -3.19 chord 0.4714
+it  210 E-E600 +1.119e-07 |g| 1.84e-05 wmin -1.46e-06 delta 6.25e-03 rho +0.98 chord 0.4737
+it  220 E-E600 +1.115e-07 |g| 2.92e-06 wmin -2.10e-07 delta 1.25e-02 rho +0.87 chord 0.4766
+it  230 E-E600 +1.111e-07 |g| 2.02e-05 wmin -1.36e-06 delta 3.13e-03 rho -1.30 chord 0.4774
+it  240 E-E600 +1.106e-07 |g| 2.06e-05 wmin -1.34e-06 delta 6.25e-03 rho +1.01 chord 0.4773
+it  250 E-E600 +1.101e-07 |g| 2.48e-06 wmin -1.68e-07 delta 1.25e-02 rho +0.91 chord 0.4773
+it  260 E-E600 +1.096e-07 |g| 2.06e-05 wmin -1.36e-06 delta 3.13e-03 rho -0.41 chord 0.4772
+it  270 E-E600 +1.091e-07 |g| 2.04e-05 wmin -1.39e-06 delta 6.25e-03 rho +1.03 chord 0.4772
+it  280 E-E600 +1.085e-07 |g| 2.46e-06 wmin -1.36e-07 delta 1.25e-02 rho +0.93 chord 0.4773
+it  290 E-E600 +1.078e-07 |g| 1.66e-05 wmin -1.33e-06 delta 3.13e-03 rho -0.23 chord 0.4777
+newton end: E-E600 +1.074e-07 |g| 2.01e-05 chord 0.4779 neg 26 lowest -1.57e-06 iters 300 (287s)
+   M_5..11: 1.2e-12 2.9e-10 3.7e-08 6.5e-06 1.3e-03 1.1e-01 2.9e-01

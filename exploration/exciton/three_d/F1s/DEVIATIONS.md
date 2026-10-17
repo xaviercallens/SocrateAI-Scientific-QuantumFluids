@@ -29,6 +29,7 @@
    continues (RESULTS.md). The hypothesis about a converged state is untested, not refuted. RESULTS.md says so; the
    first version (d7b4b2e) did not.
 5. **PREREG line 13 premise ("C reached the 600-cell in 50/50 starts at a = 0.5") is an energy-only statement.** C's gate
-   C1 measured energy only; F1s2 (`../F1s2/RESULTS.md`, 2026-10-17) finds those a = 0.5 energy-hits are not the 600-cell
-   (0/50 by chord). The sentence should read "reached the 600-cell's energy". RESULTS.md here was corrected accordingly;
+   C1 measured energy only and C kept no coordinates for its gauss0.5 starts; F1s2 (`../F1s2/RESULTS.md`, 2026-10-17) finds
+   its own a = 0.5 energy-hits are not the 600-cell (0/50 by chord), and the F1s2 results reviewer's re-run of C's own 50
+   starts with coordinates kept (`../F1s2/review/`) finds 0/50 as well. The sentence should read "reached the 600-cell's energy". RESULTS.md here was corrected accordingly;
    PREREG.md is left as frozen.

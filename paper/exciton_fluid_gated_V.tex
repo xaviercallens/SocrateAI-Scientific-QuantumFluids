@@ -21,7 +21,7 @@
 {\footnotesize (a) Which Bravais lattice wins in 3D for Gaussian and Yukawa kernels at unit density; the crossovers are $a^*=\pi$
 (exact, Poisson duality) and $k^*=1.718$. (b) Gaussian energy along the Bain path between BCC and FCC: at the self-dual point
 $\alpha=\pi$ the self-dual (isodual) lattice is the \emph{maximum}. (c) Fraction of 50 random starts that a local optimiser brings
-to the energy of the proved optimum on $S^3$ (600-cell, $N=120$; an energy criterion: version~5 shows the $a=0.5$ energy-hits are not the 600-cell) and to the 24-cell energy ($N=24$). (d) Fraction of starts reaching the lowest
+to the energy of the proved optimum on $S^3$ (600-cell, $N=120$; an energy criterion: a version-5 re-run with coordinates kept shows the $a=0.5$ energy-hits are not the 600-cell) and to the 24-cell energy ($N=24$). (d) Fraction of starts reaching the lowest
 minimum found, $N\le 48$ on $S^3$. (e) Hybrid CM$+$CVT mesh against CVT alone, paired over 30 seeds. (f) Wall-spacing scan and
 sliding walls in the Fenris container study.}
 \end{center}
@@ -45,8 +45,8 @@ We then report pre-registered experiments. Round~1: among 3D Bravais lattices th
 points; crossovers $a^*=\pi$ to $3\times10^{-14}$ and $k^*=1.7179$ for Yukawa); random-restart searches over non-Bravais cells with
 up to 16 points find nothing below $\min(\mathrm{FCC},\mathrm{BCC},\mathrm{HCP},\mathrm{A15})$ in 9\,860 restarts; on $S^3$, where the
 600-cell is a \emph{proved} optimum, a local optimiser reaches its energy (to $10^{-8}$) in 46--50 of 50 starts for Coulomb,
-logarithmic and soft Gaussian kernels but in 0 and 6 of 50 for stiffer Gaussians (version~5 shows that for the soft Gaussian
-those energy-hits are not the 600-cell); a completely-monotone pre-relaxation improves a CVT mesh only when the CVT is
+logarithmic and soft Gaussian kernels but in 0 and 6 of 50 for stiffer Gaussians (version~5: a re-run of the $a=0.5$ starts with
+coordinates kept shows those energy-hits are not the 600-cell); a completely-monotone pre-relaxation improves a CVT mesh only when the CVT is
 given less work; sliding container walls reduce the defect count in 0 of 6 shapes. A direct computation along the Bain path shows
 that at $\alpha=\pi$ the self-dual (isodual) 3D lattice is the energy \emph{maximum} between the two degenerate minima: the
 T-duality analogy explains why no universal optimum exists in 3D rather than pointing to one. The mode-sum (``Kaluza--Klein tower'')
@@ -80,9 +80,9 @@ an external reviewer asked: the $a_0=0.25$ states reach the 600-cell energy to $
 starts, stopping on the new, 256-times-lower floating-point floor in a landscape that is degenerate above degree~7; the
 floor explanation of the stall height is confirmed, the expectation that a lower floor reaches the 600-cell is withdrawn,
 the reviewer's question (is a converged soft-kernel state the 600-cell?) stays open, and the round-2 verdict stands as
-the record. A registered control from $a_0=0.5$ (F1s2) fails the same way, $0/50$ at $a_0$ and $0/0/7$ at the ladder ends,
-and corrects a premise: round~1's ``50/50 at $a=0.5$'' was an energy count, and none of those states is the 600-cell
-either. Everything is small-scale, classical and
+the record. A registered control from $a_0=0.5$ (F1s2) fails too, $0/50$ at $a_0$ and $0/0/7$ at the ladder ends, limited by its
+iteration cap rather than by the floor, and corrects a premise: round~1's ``50/50 at $a=0.5$'' was an energy count, and a
+re-run of those starts with coordinates kept finds none at the 600-cell. Everything is small-scale, classical and
 single-engine; nothing uses the unrefereed planar lattice theorem; written with an AI system and not refereed.
 \end{abstract}
 
@@ -154,7 +154,8 @@ $N$ points on the unit $S^3$, chordal kernels $e^{-a d^2}$ ($a\in\{0.5,1,2,4\}$)
 starts per kernel. The 600-cell is universally optimal for $N=120$~\cite{CK07}, a \emph{proved} target. Gate C1 ($\ge45/50$ starts
 within $10^{-8}$ of $E_{600}$ for every kernel): \textbf{not met}. Success 50/50 ($a=0.5$) [version~5: an energy count; no
 coordinates were recorded, and F1s2 (Sec.~\ref{sec:F1s}) finds that states $4\times10^{-11}$ above $E_{600}(0.5)$ with minimum
-chord $0.45$--$0.49$ pass this criterion, so it says nothing about the structure at $a=0.5$], 46/50 (Coulomb), 48/50 (log), 6/50
+chord $0.45$--$0.49$ pass this criterion, so it says nothing about the structure at $a=0.5$; a re-run of these 50 starts with coordinates kept ends at minimum chord
+$0.39$--$0.46$, $0/50$ at the 600-cell], 46/50 (Coulomb), 48/50 (log), 6/50
 ($a=4$, 44 starts end $10^{-3}$ above; round~2 indicates a low draw: restarts of the same optimiser succeed in 1\,916 of 5\,790 runs, fresh starts in 38/140, Sec.~\ref{sec:F1}), 0/50 ($a=2$, all converge to a family of local minima $7\times10^{-6}$ above). For $a=1$ all
 50 starts hit the registered 8\,000-iteration cap $2$--$3\times10^{-8}$ above $E_{600}$; the review asked for a rerun with the cap
 raised to 150\,000: all converge ($16\,640$--$66\,673$ iterations) at $1.5$--$2.1\times10^{-8}$ above, and two polished configurations
@@ -343,9 +344,10 @@ lowered 256 times and the relative-energy stop set to one ulp, the soft-kernel (
 600-cell in any of 150 starts, though they match its energy to $10^{-12}$; none converged (\texttt{gtol} never reached) and
 a floor-free continuation keeps descending without reaching it. The stall is a floating-point floor in a landscape degenerate
 above degree~7; the two are not separable in what was run. The F1 verdict and the round-2 stop rule stand as the record; the
-reviewer's question is open, not refuted. The registered control from $a_0=0.5$ (F1s2) fails likewise ($0/50$ at $a_0$,
-$0/0/7$ at the ladder ends): the ``50/50 at $a=0.5$'' of round~1 was an energy-only count, and none of those states is the
-600-cell. The degeneracy reading extends to $a=0.5$; C1's verdict is unchanged.
+reviewer's question is open, not refuted. The registered control from $a_0=0.5$ (F1s2) fails too ($0/50$ at $a_0$,
+$0/0/7$ at the ladder ends), its registered failure reading applies (the degeneracy explanation as quantified was
+incomplete), and its stage is limited by the iteration cap, not the floor. The ``50/50 at $a=0.5$'' of round~1 was an
+energy-only count; a re-run of those starts with coordinates kept finds none at the 600-cell. C1's verdict is unchanged.
 \item Nothing here involves the planar lattice theorem of \texttt{openai/math}, which remains AI-generated and unrefereed, nor any
 claim about excitons.
 \end{itemize}

@@ -1,0 +1,15 @@
+start s=0: E-E600 +1.210e-07 chord 0.4692
+shifted objective: nit 20000 nfev 20909 msg STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT; E-E600 +1.210e-07 -> +1.148e-07 chord 0.4567 gmax 1.5e-07 (331s)
+   nfev 0: +1.210e-07
+   nfev 2090: +1.205e-07
+   nfev 4180: +1.198e-07
+   nfev 6270: +1.193e-07
+   nfev 8360: +1.185e-07
+   nfev 10450: +1.174e-07
+   nfev 12540: +1.165e-07
+   nfev 14630: +1.160e-07
+   nfev 16720: +1.155e-07
+   nfev 18810: +1.151e-07
+   nfev 20900: +1.148e-07
+   end: neg eigs 6 lowest -4.67e-08
+   M_5..11: 1.4e-12 3.0e-10 3.4e-08 6.1e-06 1.2e-03 1.2e-01 2.9e-01

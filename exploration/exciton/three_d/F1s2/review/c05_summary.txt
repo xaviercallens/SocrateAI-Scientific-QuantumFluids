@@ -1,0 +1,5 @@
+n 50 chord min 0.393 median 0.434 max 0.459
+excess min 2.22e-10 median 3.01e-10 max 3.85e-10; energy-only hits 50; chord hits 0
+|E - C record|/E: max 4.3e-11 median 1.0e-11; exact matches 0
+nit {8000} msgs {'STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT'}
+gmax min 1.7e-06 max 1.5e-05

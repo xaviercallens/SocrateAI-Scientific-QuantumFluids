@@ -59,23 +59,43 @@ during the run, from its first 12 records, and the control below and the moment 
 analyser's counts were not seen before its two fixes (\texttt{F1s/DEVIATIONS.md}).
 
 \textbf{Control F1s2 (registered \texttt{f28e6fd} on those 12 log lines; analyser fix \texttt{d54b550} before any count was
-read; log lines of 8 of the 50 starts were seen before the evaluator ran, and the registration misquotes F1s's log as ``$10^{-14}$''
-for $1.5\times10^{-12}$: \texttt{F1s2/DEVIATIONS.md}).} The same numerics from $a_0=0.5$, where the weight of degree~8 is
-$9\times10^{-8}$ rather than $4\times10^{-10}$ (degree~7: $1.4\times10^{-6}$ against $1.2\times10^{-8}$) and
-where, the registration said, ``C reached the 600-cell in 50/50 starts''; 50 starts (C's seeds), ladders to $a=1,2,4$;
-prediction: $a_0$ hits $\ge45/50$ and $\ge45/50$ ladder ends at each target. \textbf{Result: $a_0$ hits $0/50$; ladder ends
-$0/0/7$; the gate fails and the prediction failed.} Every $a_0$ state is within $3.2$--$5.2\times10^{-11}$ of $E_{600}(0.5)$
-(C's 50 starts: $2.3$--$3.8\times10^{-10}$) with minimum chord $0.45$--$0.49$; none converged ($41/50$ on the $10^5$-iteration
-cap, \texttt{gtol} reached $0/50$). The registration's premise was wrong: gate C1 is an energy criterion ($10^{-8}$ relative)
-and C recorded no coordinates, so its ``50/50 at $a=0.5$'' was 50/50 at the 600-cell's \emph{energy}. F1s2 measures the
-structure and finds none of those energy-hits is the 600-cell: C1 at $a=0.5$ cannot tell the target from states
-$4\times10^{-11}$ above it. Post hoc (\texttt{F1s2/moments\_output.txt}), the $a_0=0.5$ states are 6-designs (5-designs at $0.25$), saddles with $7$--$11$ negative
-tangent-Hessian eigenvalues (lowest $-2\times10^{-7}$), their excess coming from degrees 9--10; the 600-cell is a strict minimum
-at $a=0.5$ whose softest tangent curvature is $+1.3\times10^{-8}$ against a stiffest $+36$. The seven $a=4$ hits all occur at the
-last one or two rungs ($a=2.8\to4$), where the chord jumps from $0.52$ to $0.618$: the stiff kernel finds the 600-cell in
-$7/50$, in line with F1's $6/50$ and C's $6/50$ from random starts, and the ladder carries nothing from $a_0$. So the
-degeneracy reading of F1s is extended to $a=0.5$, not refuted; the ``soft kernel resolves the target'' contrast between
-$a_0=0.5$ and $0.25$ was a misreading of an energy count; the open question is open at both. Every earlier statement that C
-``reached the 600-cell'' for the soft Gaussian (Secs.~\ref{sec:C}, \ref{sec:F1}; \texttt{F1s/PREREG.md}) is an energy
-statement, now known not to be a structural one at $a=0.5$; C1's verdict (not met) is unchanged, and nothing is claimed
-about the structure of the Coulomb and logarithmic energy-hits, which were not measured either.
+read; log lines of 7 of the 50 starts were seen before the evaluator ran, and the registration misquotes F1s's log as ``$10^{-14}$''
+for $1.5\times10^{-12}$: \texttt{F1s2/DEVIATIONS.md}; results review \texttt{..\_F1s2\_results.md}, applied).} The same numerics
+from $a_0=0.5$, where the weight of degree~8 is $9\times10^{-8}$ rather than $4\times10^{-10}$ (degree~7: $1.4\times10^{-6}$
+against $1.2\times10^{-8}$) and where, the registration said, ``C reached the 600-cell in 50/50 starts''; 50 starts (C's
+$a=4$ seeds, i.e. the F1/F1s starts), ladders to $a=1,2,4$; prediction: $a_0$ hits $\ge45/50$ and $\ge45/50$ ladder ends at
+each target; registered reading of a failure: ``the degeneracy explanation is incomplete''. \textbf{Result: $a_0$ hits
+$0/50$; ladder ends $0/0/7$; the gate fails, the prediction failed, and the registered reading applies:} the explanation as
+quantified at registration (the $a=0.5$ kernel ``still resolves the target'') predicted that the $a_0=0.5$ stage selects the
+600-cell, and it does not. Every $a_0$ state is within $3.2$--$5.2\times10^{-11}$ of $E_{600}(0.5)$ with minimum chord
+$0.45$--$0.49$ (the relaxed F1s-a criterion, chord $\ge0.61$, also gives $0/50$); none converged, and the stop mechanism
+differs from F1s: $41/50$ ended on the registered $10^5$-iteration cap while still descending, $9/50$ on the one-ulp test,
+\texttt{gtol} $0/50$. The reviewer continued a cap-ended state for $20\,000$ further iterations with and without the floor:
+it descends at the same $3\times10^{-13}$ per iteration either way (excess $1.21\to1.15\times10^{-7}$ absolute, chord
+$0.469\to0.457$, still a saddle). So the $a_0=0.5$ stage is cap-limited, not floor-limited; the registered test shows that
+$10^5$ L-BFGS-B iterations from $a_0=0.5$ do not reach the 600-cell, and whether a much longer run would is untested.
+
+The registration's premise was also wrong: gate C1 is an energy criterion ($10^{-8}$ relative) and C kept no coordinates
+for its $a=0.5$ starts, so its ``50/50 at $a=0.5$'' was 50/50 at the 600-cell's \emph{energy}. Two measurements now exist.
+F1s2's own states, which pass C1 by a seven-times wider margin ($4\times10^{-11}$ against C's $2.3$--$3.8\times10^{-10}$), are
+not the 600-cell, so C1 at $a=0.5$ never tested structure. And the results reviewer re-ran C's own 50 $a=0.5$ starts with
+C's settings and coordinates kept (\texttt{F1s2/review/}, not registered): all on C's $8\,000$-iteration cap,
+$2.2$--$3.9\times10^{-10}$ above $E_{600}$, minimum chord $0.39$--$0.46$, $0/50$ at the 600-cell. So the contrast ``$a=0.5$
+resolves the target, $a=0.25$ does not'' was a misreading of an energy count: in the runs made, neither $a_0$ stage selects
+the 600-cell. Post hoc (\texttt{F1s2/moments\_output.txt}, \texttt{review/diag\_out.txt}): the $a_0=0.5$ states are
+5-designs ($M_6=1.5$--$8.6\times10^{-10}$, against $1$--$5\times10^{-9}$ at $a=0.25$), saddles with $7$--$11$ negative
+tangent-Hessian eigenvalues (lowest $-1$ to $-2\times10^{-7}$), $91\%$ of their excess coming from degrees 9--10; the
+600-cell at $a=0.5$ is a strict minimum modulo rotations (126 null modes, verified) whose softest curvature is
+$+1.3\times10^{-8}$ against a stiffest $+36$, where at $a=0.25$ sixteen modes sit near $10^{-11}$. The softest direction at
+the target stiffened a thousandfold between the two $a_0$ while the stage's end height rose 34 times; the strict chord
+criterion ($10^{-6}$) is in fact unattainable at $a=0.5$ for a floor-limited convergence along that mode. The seven $a=4$
+hits occur at the last one or two rungs ($a=2.8\to4$), where the chord jumps from $0.52$ to $0.618$: $7/50$, against $8/50$
+in F1s from the same 50 starts and $a_0=0.25$ (four starts in common, so the $a=4$ outcome depends on the start through
+the ladder), $6/50$ in F1 and in C from random starts, and $38/140$ fresh plain starts (Sec.~\ref{sec:F1}); the ladder
+from $a_0=0.5$ gives no advantage over plain restarts at $a=4$, as F1b found. So the degeneracy explanation was incomplete
+in its quantification (the weights ``above degree~7'' are not what matters; the curvature at the target and the cap are),
+not in its direction; the open question is open at $a=0.5$ as at $0.25$, by different stop mechanisms. Every earlier
+statement that C ``reached the 600-cell'' for the soft Gaussian (Secs.~\ref{sec:C}, \ref{sec:F1}; \texttt{F1s/PREREG.md})
+is an energy statement, and C's own $a=0.5$ energy-hits are now measured not to be it; C1's verdict (not met) is
+unchanged. Not claimed: that a longer or floor-free run at $a=0.5$ would not reach the 600-cell; anything about the
+structure of the Coulomb and logarithmic energy-hits, which were not measured either.
