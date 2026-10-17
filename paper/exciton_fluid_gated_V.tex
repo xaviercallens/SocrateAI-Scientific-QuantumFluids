@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
-\usepackage{booktabs}
+\usepackage{booktabs,array}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
@@ -21,16 +21,16 @@
 {\footnotesize (a) Which Bravais lattice wins in 3D for Gaussian and Yukawa kernels at unit density; the crossovers are $a^*=\pi$
 (exact, Poisson duality) and $k^*=1.718$. (b) Gaussian energy along the Bain path between BCC and FCC: at the self-dual point
 $\alpha=\pi$ the self-dual (isodual) lattice is the \emph{maximum}. (c) Fraction of 50 random starts that a local optimiser brings
-to the proved optimum on $S^3$ (600-cell, $N=120$) and to the 24-cell energy ($N=24$). (d) Fraction of starts reaching the lowest
+to the energy of the proved optimum on $S^3$ (600-cell, $N=120$; an energy criterion: version~5 shows the $a=0.5$ energy-hits are not the 600-cell) and to the 24-cell energy ($N=24$). (d) Fraction of starts reaching the lowest
 minimum found, $N\le 48$ on $S^3$. (e) Hybrid CM$+$CVT mesh against CVT alone, paired over 30 seeds. (f) Wall-spacing scan and
 sliding walls in the Fenris container study.}
 \end{center}
 \vspace{-0.6em}
 \begin{center}
 {\Large\textbf{Gated exciton fluids V:}\\[2pt]
-\large three dimensions --- what the T-duality, holography and projection analogies\\ do and do not give, measured}\\[8pt]
+\large three dimensions --- what the T-duality, holography\\ and projection analogies do and do not give, measured}\\[8pt]
 Xavier Callens\\ {\small SocrateAI Research \quad\url{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumFluids}}\\[2pt]
-{\small October 2026 \quad (version 2: adds H1$'$; version 3: adds H1$''$ and H1$'''$, certified bounds; version 4: adds H1d, certified upper bounds; version 5: adds H1d3, the certified gap across $\alpha$, and F1s, the F1 stall re-tested)}
+{\small October 2026 \quad (version 2: adds H1$'$; version 3: adds H1$''$ and H1$'''$, certified bounds; version 4: adds H1d, certified upper bounds; version 5: adds H1d2/H1d3, the certified gap across $\alpha$, and F1s/F1s2, the F1 stall re-tested)}
 \end{center}
 \vspace{-0.4em}
 
@@ -115,8 +115,12 @@ Version~3: H1$''$ (\texttt{three\_d/H1pp/PREREG.md}, \texttt{b1d2de5}) and H1$''
 \texttt{1e50f4b}; evaluator replaced during the runs, \texttt{162dfc3}, see \texttt{H1ppp/DEVIATIONS.md}).
 Version~4: H1d (\texttt{three\_d/H1d/PREREG.md}, \texttt{4e596f0}; evaluator tightened during the runs, \texttt{1ee1714}, see
 \texttt{H1d/DEVIATIONS.md}).
+Version~5: H1d2 (\texttt{three\_d/H1d2/PREREG.md}, \texttt{94a036b}), H1d3 (\texttt{H1d3/PREREG.md}, \texttt{8711cd1}: the $d=1$ gate
+re-registered after H1d2's $d=1$ records existed and had been seen, see \texttt{H1d3/DEVIATIONS.md}), F1s (\texttt{F1s/PREREG.md},
+\texttt{d4740dd}; analyser fixed twice after the run, before its output was read) and F1s2 (\texttt{F1s2/PREREG.md}, \texttt{f28e6fd},
+registered on 12 log lines of the running F1s).
 All gates, restart counts and thresholds were fixed before the runs, except that H1d's evaluator was tightened during the runs
-(a $10^{-12}$ margin and stricter voiding); deviations are dated in each \texttt{RESULTS.md} and
+(a $10^{-12}$ margin and stricter voiding) and H1d3's gate was registered after H1d2's records existed; deviations are dated in each \texttt{DEVIATIONS.md} and
 summarised in \S\ref{sec:process}. An independent adversarial review preceded this write-up; its corrections are applied and
 listed.
 \end{keybox}
@@ -164,7 +168,8 @@ $N=22$ and non-monotone in $N$ (Fig.~(d)). Seeds for $(N=120,\ \text{kernel }0)$
 artefact; correlated, not independent, streams).
 
 \begin{failbox}
-\textbf{Reading.} Where the optimum is proved and the kernel is long-ranged or soft, a plain local optimiser finds it; where the
+\textbf{Reading.} Where the optimum is proved and the kernel is long-ranged or soft, a plain local optimiser reaches its energy to
+$10^{-8}$ [version~5: at $a=0.5$ not its geometry, F1s2, Sec.~\ref{sec:F1s}; the Coulomb and logarithmic geometry was not measured]; where the
 kernel is stiffer it is trapped. The obstacle of the three-dimensional problem in our hands is the landscape, not the dimension.
 Any method that claims to help in 3D must first pass this control; round~2 (F1) is built on it.
 \end{failbox}
@@ -239,7 +244,7 @@ the linear-programming bound. What we can compute is the size of the two-point L
 (Cohn--Kumar) bound was attacked five times; the sections keep the chronological record, so a reader who wants only the
 result should go to Sec.~\ref{sec:h1pp} (certified lower bounds, the working method) and Sec.~\ref{sec:h1d} (certified upper
 bounds).\\[3pt]
-{\small\begin{tabular}{@{}llll@{}}\toprule
+{\footnotesize\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}\toprule
 step & what was run & what it showed & where\\\midrule
 H1 (round~2) & double-precision LP, HiGHS & failed its $d=1$ sanity gate (tolerance fixed in code) & Sec.~\ref{sec:round2}\\
 H1$'$ (v.~2) & same code, numerical, not certified & reproduces the published $d=1,2,3$ values; $d=3$ gaps $0.48/6.7/21.6\%$ & Sec.~\ref{sec:h1p}\\
@@ -350,7 +355,10 @@ Round~1 deviations: B restart counts reduced (100/100/60/40/40); A reruns after 
 $\ge45/50$ and the $a=1$ rerun added after review; D's comparator defined by the run's author before running but not registered;
 L3's pre-registration untracked at run time; L3 annulus G2 cases run twice with the second overwriting the first; a timing check on
 an uncounted seed. L1: mpmath reference at 10 of 160 points; first run discarded for a reference bug. Round~2 deviations are listed
-with the results. All raw records, analysis scripts and the reviews (round~1, round~2, F1, in version~2 H1$'$, in version~3 H1$'''$ with its re-check script, in version~4 H1d before and after the runs) are in the repository (the H1$''$ review's corrections were applied in commit \texttt{25eecce}, but the review text itself was not saved); the independent review of round~1
+with the results. Version-5 deviations (H1d2/H1d3: a full evaluator smoke test printed $d=3$ rows before the H1d3 freeze, and the
+$d=1$ gate was re-registered after H1d2's records existed; F1s: two analyser crashes fixed before its output was read, per-start log
+lines read during the run, the registered reading corrected after review; F1s2: one analyser fix, log lines of 8 starts read before
+the evaluator ran, the registration's premise corrected) are in each \texttt{DEVIATIONS.md} and in Secs.~\ref{sec:h1d3} and \ref{sec:F1s}. All raw records, analysis scripts and the reviews (round~1, round~2, F1, in version~2 H1$'$, in version~3 H1$'''$ with its re-check script, in version~4 H1d before and after the runs, in version~5 H1d3 (\texttt{..\_H1d3\_results.md}) and F1s (\texttt{..\_F1s\_results.md}, which rejected our first reading by experiment) and the whole-draft review of version~5 (\texttt{..\_V5\_whole\_draft.md})) are in the repository (the H1$''$ review's corrections were applied in commit \texttt{25eecce}, but the review text itself was not saved); the independent review of round~1
 (\texttt{docs/designs/EXCITON\_FLUID\_VERIFIER\_NOTES\_review\_3d.md}) recomputed every headline number from the records and asked for
 the wording changes applied here (D ``not met at matched cost'', B1 ``strictest reading'', C $a=1$ resolved by rerun).
 Lesson applied since version~2 (an external reviewer of version~3 made the same point): H1 was registered before the literature
@@ -362,11 +370,11 @@ response are in \texttt{docs/designs/EXTERNAL\_PEER\_REVIEW\_paperV\_v3\_2026-10
 Repository \url{https://github.com/xaviercallens/SocrateAI-Scientific-QuantumFluids}, directory
 \texttt{exploration/exciton/three\_d/} unless stated; each row's directory holds the pre-registration, frozen code, raw
 records, logs and \texttt{RESULTS.md}. Reviews are in \texttt{docs/designs/EXCITON\_FLUID\_VERIFIER\_NOTES\_*.md}.
-\begin{center}\small
-\begin{tabular}{@{}llll@{}}\toprule
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}\toprule
 experiment & directory & registration (commit) & results / review (commit)\\\midrule
 Round~1 A, B, C, D & \texttt{AB/ C/ D/} (\texttt{PREREG.md}) & \texttt{357ee6d} & review \texttt{..\_review\_3d.md}\\
-L3 & \texttt{exploration/exciton/rust/fenris-gated/L3\_PREREG.md} & untracked at run time & Sec.~\ref{sec:L3}\\
+L3 & \texttt{rust/fenris-gated/L3\_PREREG.md} & untracked at run time & Sec.~\ref{sec:L3}\\
 L1 & \texttt{exploration/exciton/kk/} & \texttt{PREREG.md} & Sec.~\ref{sec:L1}\\
 Round~2 F1, T2, T1, H1 & \texttt{F1/ T12/ H1/} (\texttt{PREREG\_round2.md}) & \texttt{51a85b1} & reviews \texttt{..\_round2.md}, \texttt{..\_round2\_F1.md}\\
 H1$'$ & \texttt{H1p/} & \texttt{d668109}; A1 \texttt{83a3500}, A2 \texttt{968dd32}; code \texttt{91b1a97} & \texttt{350bc74}; review \texttt{6f5a1cb}\\
@@ -374,9 +382,9 @@ H1$''$ & \texttt{H1pp/} & \texttt{b1d2de5} & \texttt{301c2e3}; fixes \texttt{25e
 H1$'''$ & \texttt{H1ppp/} & \texttt{1e50f4b}; evaluator \texttt{162dfc3} & \texttt{c24530e}; review + re-check \texttt{0a4a055}\\
 H1d & \texttt{H1d/} & \texttt{4e596f0}; evaluator \texttt{1ee1714} & \texttt{dd67a12}; review \texttt{c977fa7}\\
 H1d2 (v.~5) & \texttt{H1d2/} & \texttt{94a036b}; disclosure \texttt{e1c5b99} & \texttt{521add3} (gated)\\
-H1d3 (v.~5) & \texttt{H1d3/} & \texttt{8711cd1}; disclosure \texttt{48ce9ca} & \texttt{521add3}\\
-F1s (v.~5) & \texttt{F1s/} & \texttt{d4740dd} & Sec.~\ref{sec:F1s}\\
-F1s2 (v.~5) & \texttt{F1s2/} & \texttt{f28e6fd} & Sec.~\ref{sec:F1s}\\\bottomrule
+H1d3 (v.~5) & \texttt{H1d3/} & \texttt{8711cd1}; disclosure \texttt{48ce9ca} & \texttt{521add3}; review applied \texttt{216b934}\\
+F1s (v.~5) & \texttt{F1s/} & \texttt{d4740dd}; analyser fixes \texttt{bd21574}, \texttt{3a79638} & \texttt{d7b4b2e}; review + rewrite \texttt{2628584}\\
+F1s2 (v.~5) & \texttt{F1s2/} & \texttt{f28e6fd}; analyser fix \texttt{d54b550} & \texttt{e2ae01e}\\\bottomrule
 \end{tabular}
 \end{center}
 

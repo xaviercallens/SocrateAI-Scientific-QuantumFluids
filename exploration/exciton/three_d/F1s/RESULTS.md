@@ -101,7 +101,9 @@ second-order or extended-precision method, or the shifted objective above run to
 - The control F1s2 (`../F1s2/`, registered f28e6fd before any analyser output existed, on the basis of the per-start log
   lines read at ~12:00 — DEVIATIONS.md item 3) runs the same numerics from a0 = 0.5, where C's plain optimiser reached the
   600-cell's energy in 50/50 starts (C1 is energy-only; the structure was never measured — DEVIATIONS.md item 5) and the
-  weights above degree 7 are 1e-6 rather than 4e-10. Outcome (2026-10-17, `../F1s2/RESULTS.md`): a0 0/50, ends 0/0/7 —
+  weight of degree 8 is 9e-8 rather than 4e-10 (degree 7: 1.4e-6 against 1.2e-8; an earlier version of this line compared
+  degree 7 at a = 0.5 with degree 8 at 0.25). The CK07 p. 107 and §7 quotations were checked against arXiv math/0607446v2 by
+  the version-5 whole-draft reviewer (docs/designs/EXCITON_FLUID_VERIFIER_NOTES_V5_whole_draft.md). Outcome (2026-10-17, `../F1s2/RESULTS.md`): a0 0/50, ends 0/0/7 —
   the a = 0.5 states are 6-designs 4e-11 above E_600 and not the 600-cell either.
 
 Not claimed: anything about N ≠ 120 or other kernels; that no method reaches the 600-cell from a = 0.25; that the
