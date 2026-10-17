@@ -1,4 +1,4 @@
-% Version 5 section (F1s, F1s2), included from exciton_fluid_gated_V.tex. Numbers: F1s/RESULTS.md (rewritten after review), summary.json, moments_output.txt, docs/designs/EXCITON_FLUID_VERIFIER_NOTES_F1s_results.md; F1s2/RESULTS.md (pending).
+% Version 5 section (F1s, F1s2), included from exciton_fluid_gated_V.tex. Numbers: F1s/RESULTS.md (rewritten after review), summary.json, moments_output.txt, docs/designs/EXCITON_FLUID_VERIFIER_NOTES_F1s_results.md; F1s2/RESULTS.md, summary.json, moments_output.txt.
 \emph{Added in version~5 (\texttt{exploration/exciton/three\_d/F1s/}, pre-registration and frozen code \texttt{d4740dd},
 analyser fixes before its output was read \texttt{bd21574}, \texttt{3a79638}; \texttt{F1s2/}, \texttt{f28e6fd}).}
 The external review of version~3 (recommendation~2) and our own supplementary check (Sec.~\ref{sec:F1}) located the F1
@@ -58,6 +58,22 @@ plain searches of B, T1 and T2, whose reliability is measured in C. The per-star
 during the run, from its first 12 records, and the control below and the moment diagnostic were designed on them; the
 analyser's counts were not seen before its two fixes (\texttt{F1s/DEVIATIONS.md}).
 
-\textbf{Control F1s2 (registered \texttt{f28e6fd} on those 12 log lines).} The same numerics from $a_0=0.5$, where C's plain
-optimiser found the 600-cell in $50/50$ starts and the weights above degree~7 are $10^{-6}$ rather than $4\times10^{-10}$;
-gates $\ge45/50$ at $a_0$ and at each ladder end. [Results pending at the time of this draft.]
+\textbf{Control F1s2 (registered \texttt{f28e6fd} on those 12 log lines; analyser fix \texttt{d54b550} before any count was
+read).} The same numerics from $a_0=0.5$, where the weights above degree~7 are $10^{-6}$ rather than $4\times10^{-10}$ and
+where, the registration said, ``C reached the 600-cell in 50/50 starts''; 50 starts (C's seeds), ladders to $a=1,2,4$;
+prediction: $a_0$ hits $\ge45/50$ and $\ge45/50$ ladder ends at each target. \textbf{Result: $a_0$ hits $0/50$; ladder ends
+$0/0/7$; the gate fails and the prediction failed.} Every $a_0$ state is within $3.2$--$5.2\times10^{-11}$ of $E_{600}(0.5)$
+(C's 50 starts: $2.3$--$3.8\times10^{-10}$) with minimum chord $0.45$--$0.49$; none converged ($41/50$ on the $10^5$-iteration
+cap, \texttt{gtol} reached $0/50$). The registration's premise was wrong: gate C1 is an energy criterion ($10^{-8}$ relative)
+and C recorded no coordinates, so its ``50/50 at $a=0.5$'' was 50/50 at the 600-cell's \emph{energy}. F1s2 measures the
+structure and finds none of those energy-hits is the 600-cell: C1 at $a=0.5$ cannot tell the target from states
+$4\times10^{-11}$ above it. Post hoc, the $a_0=0.5$ states are 6-designs (5-designs at $0.25$), saddles with $7$--$11$ negative
+tangent-Hessian eigenvalues (lowest $-2\times10^{-7}$), their excess coming from degrees 9--10; the 600-cell is a strict minimum
+at $a=0.5$ whose softest tangent curvature is $+1.3\times10^{-8}$ against a stiffest $+36$. The seven $a=4$ hits all occur at the
+last one or two rungs ($a=2.8\to4$), where the chord jumps from $0.52$ to $0.618$: the stiff kernel finds the 600-cell in
+$7/50$, in line with F1's $6/50$ and C's $6/50$ from random starts, and the ladder carries nothing from $a_0$. So the
+degeneracy reading of F1s is extended to $a=0.5$, not refuted; the ``soft kernel resolves the target'' contrast between
+$a_0=0.5$ and $0.25$ was a misreading of an energy count; the open question is open at both. Every earlier statement that C
+``reached the 600-cell'' for the soft Gaussian (Secs.~\ref{sec:C}, \ref{sec:F1}; \texttt{F1s/PREREG.md}) is an energy
+statement, now known not to be a structural one at $a=0.5$; C1's verdict (not met) is unchanged, and nothing is claimed
+about the structure of the Coulomb and logarithmic energy-hits, which were not measured either.
