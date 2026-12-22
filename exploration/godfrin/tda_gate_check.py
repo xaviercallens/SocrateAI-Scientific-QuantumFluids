@@ -17,3 +17,12 @@ print(f"persistence (scipy prominence of -eps) = {prom.max():.4f} meV")
 print(f"Delta_M - Delta_R                      = {DM - E[i]:.4f} meV")
 print(f"difference                             = {abs(prom.max() - (DM - E[i])):.2e} meV")
 print(f"\nsecondary features above the 0.0013 meV error bar: {(prom > 0.0013).sum()} of {len(prom)}")
+
+# The docstring answers "yes, to the digit", so say it in the exit status too: this printed the
+# difference and exited 0 whatever it was. 1e-6 meV is a thousand times below the 0.0013 meV error
+# bar quoted above, so it stays far from the measurement while still catching a real divergence.
+TOL = 1e-6
+diff = abs(prom.max() - (DM - E[i]))
+if diff > TOL:
+    print(f"FAIL: persistence and prominence differ by {diff:.2e} meV > {TOL:.0e}", file=sys.stderr)
+raise SystemExit(0 if diff <= TOL else 1)
