@@ -1,25 +1,54 @@
 # Owner's rule "pas d'axiom" with its explicit exclusion list (decisions D-1 and D-6, 2026-12-05). Blocking.
 # The checker and the list are canonical in SocrateAI-Scientific-Agora-LeanMaster (tools/check_axiom_exclusions.py,
 # docs/axiom_exclusions.json); they are fetched from its main branch, and the commit used is printed.
+# The api.github.com call is authenticated: unauthenticated it is rate-limited per runner IP, which
+# runners share, and one 403 there left master red from 2026-12-17.
 name: axiom-rule
 on:
   push:
   pull_request:
+permissions:
+  contents: read
 jobs:
   axiom-rule:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Fetch the checker and the exclusion list from LeanMaster main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEANMASTER_PIN: ${{ vars.LEANMASTER_PIN }}
         run: |
           set -euo pipefail
-          base=https://raw.githubusercontent.com/xaviercallens/SocrateAI-Scientific-Agora-LeanMaster
-          sha=$(curl -fsSL https://api.github.com/repos/xaviercallens/SocrateAI-Scientific-Agora-LeanMaster/commits/main | python3 -c "import json,sys; print(json.load(sys.stdin)['sha'])")
-          echo "LeanMaster commit used: $sha"
+          repo=xaviercallens/SocrateAI-Scientific-Agora-LeanMaster
+          base="https://raw.githubusercontent.com/$repo"
+          # Set the repository variable LEANMASTER_PIN to a commit sha to freeze the checker instead
+          # of tracking main. Tracking main means this gate changes whenever that repository does.
+          if [ -n "${LEANMASTER_PIN:-}" ]; then
+            sha="$LEANMASTER_PIN"
+            echo "LeanMaster commit used: $sha (pinned via the LEANMASTER_PIN variable)"
+          else
+            auth=()
+            [ -n "${GH_TOKEN:-}" ] && auth=(-H "Authorization: Bearer $GH_TOKEN")
+            body=$(curl -fsSL --retry 3 --retry-all-errors "${auth[@]}" \
+                     -H "Accept: application/vnd.github+json" \
+                     "https://api.github.com/repos/$repo/commits/main") || {
+              echo "::error::could not reach api.github.com for $repo (rate limit or network)." \
+                   "Set the LEANMASTER_PIN repository variable to a commit sha to pin the checker."
+              exit 1
+            }
+            sha=$(printf '%s' "$body" | python3 -c "import json,sys; print(json.load(sys.stdin)['sha'])")
+            case "$sha" in
+              [0-9a-f][0-9a-f]*) ;;
+              *) echo "::error::api.github.com returned no usable sha for $repo"; exit 1 ;;
+            esac
+            echo "LeanMaster commit used: $sha (main as of now)"
+          fi
           mkdir -p "$RUNNER_TEMP/axiomrule"
-          curl -fsSL "$base/$sha/tools/check_axiom_exclusions.py" -o "$RUNNER_TEMP/axiomrule/check_axiom_exclusions.py"
-          curl -fsSL "$base/$sha/tools/test_check_axiom_exclusions.py" -o "$RUNNER_TEMP/axiomrule/test_check_axiom_exclusions.py"
-          curl -fsSL "$base/$sha/docs/axiom_exclusions.json" -o "$RUNNER_TEMP/axiomrule/axiom_exclusions.json"
+          for f in tools/check_axiom_exclusions.py tools/test_check_axiom_exclusions.py docs/axiom_exclusions.json; do
+            curl -fsSL --retry 3 --retry-all-errors "$base/$sha/$f" \
+              -o "$RUNNER_TEMP/axiomrule/$(basename "$f")"
+          done
       - name: Checker controls
         run: python3 "$RUNNER_TEMP/axiomrule/test_check_axiom_exclusions.py"
       - name: Check every axiom against the exclusion list
